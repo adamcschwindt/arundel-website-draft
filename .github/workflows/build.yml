@@ -1,0 +1,35 @@
+# Rebuild the Arundel draft site from the sheet data in data/*.csv.
+# The Events & Menu sheet pushes data/*.csv here (approved rows only) about a minute after an edit;
+# that push starts this job. Also runs nightly and by hand (Actions > Build site > Run workflow).
+name: Build site
+on:
+  push:
+    branches: [main]
+    paths: ["data/**", "_source/**", ".github/workflows/build.yml"]
+  schedule:
+    - cron: "15 8 * * *"   # nightly 3:15 AM ET (so dates roll: past events drop off)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build-site
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build pages
+        env:
+          UNTAPPD_FILL: "0"
+          TZ: America/New_York
+        run: python _source/build.py
+      - name: Commit changed pages
+        run: |
+          git config user.name "arundel-site-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- '*.html'
+          if git diff --cached --quiet; then echo "No page changes"; else git commit -m "Rebuild pages from sheet data" && git push; fi

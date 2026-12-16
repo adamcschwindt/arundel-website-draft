@@ -1,0 +1,1075 @@
+#!/usr/bin/env python3
+"""Builds the Arundel draft site pages from one place.
+
+Run:  python3 "_source/build.py"   (from the 'Arundel Website Draft' folder)
+It rewrites the .html pages in the folder. Header, footer and hours live here once.
+"""
+from pathlib import Path
+import time
+import hashlib as _hl
+VER = _hl.md5(b''.join((Path(__file__).resolve().parent.parent / 'assets' / n).read_bytes() for n in ('style.css', 'site.js'))).hexdigest()[:10]  # cache-buster: changes only when the styles change
+
+OUT = Path(__file__).resolve().parent.parent
+
+PHONE = "814-725-1079"
+PHONE_LINK = "tel:+18147251079"
+EMAIL = "info@arundelcellars.com"
+ADDRESS = "11727 East Main Rd, North East, PA 16428"
+SHOP = "https://vinoshipper.com/shop/arundel_cellars_brewing_co"
+GIFT = "https://www.toasttab.com/arundel-cellars-brewing-co-11727-east-main-rd/giftcards"
+NEWS = "https://www.toasttab.com/arundel-cellars-brewing-co-11727-east-main-rd/marketing-signup"
+FB = "https://www.facebook.com/@ArundelCellarsBrewing/"
+IG = "https://www.instagram.com/arundelcellarsbrewing/"
+MAP_EMBED = "https://www.google.com/maps?q=Arundel+Cellars+%26+Brewing+Co,+11727+E+Main+Rd,+North+East,+PA+16428&output=embed"
+MAP_LINK = "https://www.google.com/maps/dir/?api=1&destination=11727+E+Main+Rd,+North+East,+PA+16428"
+RETAIL_MAP = "https://www.google.com/maps/d/embed?mid=19cXMk7wOWzvuuWMHft8YhgZCR14LlaA&ehbc=2E312F"
+
+HOURS = [
+    ("Monday", "11am – 6pm"), ("Tuesday", "11am – 6pm"), ("Wednesday", "11am – 8pm"),
+    ("Thursday", "11am – 6pm"), ("Friday", "11am – 9pm"), ("Saturday", "11am – 9pm"),
+    ("Sunday", "12pm – 5pm"),
+]
+
+def U(pid, w=1600):
+    """Unsplash hotlink (free Unsplash License). See credits.html."""
+    return f"https://images.unsplash.com/photo-{pid}?auto=format&fit=crop&w={w}&q=70"
+
+IMG = {
+    "vineyard": "1506377247377-2a5b3b417ebb",
+    "redwine": "1474722883778-792e7990302f",
+    "bottles": "1516594915697-87eb3b1c14ea",
+    "toast": "1510812431401-41d2bd2722f3",
+    "tanks": "1528823872057-9c018a7a7553",
+    "beerpour": "1535958636474-b021ee887b13",
+    "mug": "1608270586620-248524c67de9",
+    "flatbread": "1513104890138-7c749659a591",
+    "plates": "1504674900247-0877df9cc836",
+    "music": "1501612780327-45045538702b",
+    "bar": "1543007630-9710e4a00a20",
+    "rose": "1558001373-7b93ee48ffa0",
+    "dog": "1567529684892-09290a1b2d05",
+}
+
+STOCK = '<span class="photo-tag">Stock photo – swap for Arundel photo</span>'
+
+WINES = ["Blackbird", "Blossom", "Blue Trolley", "Chardonnay", "Cottage Blend", "Handsome Cab", "Noiret", "Offbeat",
+         "Reunion", "Riesling", "Sparks", "Sunset Rosé", "Timekeeper", "Traminette", "Vignoles", "Wild Child"]  # gallery on Drinks page
+def _slug(n):
+    return n.lower().replace(" ", "-").replace("é", "e")
+BOTTLES = "".join(
+    f'<figure><img src="img/wines/{_slug(n)}.jpg" alt="{n} bottle" loading="lazy"><figcaption>{n}</figcaption></figure>'
+    for n in WINES)
+
+def ph(text):
+    return f'<span class="ph">[PLACEHOLDER: {text}]</span>'
+
+NAV = [
+    ("index.html", "Home"), ("drinks.html", "Wine"), ("beer-cider.html", "Beer &amp; Cider"), ("menu.html", "Food Menu"),
+    ("events.html", "Events &amp; Music"), ("wine-club.html", "Wine Club"),
+    ("mug-club.html", "Mug Club"), ("visit.html", "Visit"), ("about.html", "About"),
+    ("contact.html", "Contact"),
+]
+
+def hours_table():
+    rows = "".join(f"<tr><td>{d}</td><td>{h}</td></tr>" for d, h in HOURS)
+    return f'<table class="hours">{rows}</table>'
+
+def page(fname, title, desc, body):
+    nav = "".join(
+        f'<a href="{href}"{" aria-current=\"page\"" if href == fname else ""}>{label}</a>'
+        for href, label in NAV
+    )
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v={VER}">
+</head>
+<body>
+<div class="draft-bar">DRAFT for board review – not the live website. Yellow boxes = items to check. Photos from Arundel Instagram.</div>
+
+<div class="age-gate" id="age-gate" hidden role="dialog" aria-modal="true" aria-labelledby="age-title">
+  <div class="age-box">
+    <p class="eyebrow">Arundel Cellars &amp; Brewing Co.</p>
+    <h2 id="age-title">Are you 21 or older?</h2>
+    <p>You must be of legal drinking age to visit this site.</p>
+    <div class="btn-row"><button class="btn" data-age="yes">Yes, I am 21+</button><button class="btn outline" data-age="no">No</button></div>
+    <p class="no">Sorry, you must be 21 or older. Please come back when you are.</p>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html"><b>Arundel</b><span>Cellars &amp; Brewing Co.</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">{nav}<a class="btn gold" href="{SHOP}" target="_blank" rel="noopener">Shop Wine</a></nav>
+  </div>
+</header>
+
+<main>
+{body}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <h4>Arundel Cellars &amp; Brewing Co.</h4>
+        <p>Winery, brewery and cidery in a restored 1800s barn in Lake Erie Wine Country.</p>
+        <p>{ADDRESS.replace(", North", "<br>North")}<br><a href="{PHONE_LINK}">{PHONE}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+        <p><a href="{FB}" target="_blank" rel="noopener">Facebook</a> · <a href="{IG}" target="_blank" rel="noopener">Instagram</a></p>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <ul>
+          <li>Mon, Tue, Thu: 11am – 6pm</li>
+          <li>Wed: 11am – 8pm</li>
+          <li>Fri &amp; Sat: 11am – 9pm</li>
+          <li>Sun: 12pm – 5pm</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul>
+          <li><a href="menu.html">Food Menu</a></li>
+          <li><a href="events.html">Events &amp; Music</a></li>
+          <li><a href="visit.html">Hours &amp; Directions</a></li>
+          <li><a href="visit.html#faq">FAQs</a></li>
+          <li><a href="contact.html#private-events">Private Events</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Shop &amp; Join</h4>
+        <ul>
+          <li><a href="{SHOP}" target="_blank" rel="noopener">Shop Wine Online</a></li>
+          <li><a href="wine-club.html">Wine Club</a></li>
+          <li><a href="mug-club.html">Mug Club</a></li>
+          <li><a href="{GIFT}" target="_blank" rel="noopener">Gift Cards</a></li>
+          <li><a href="{NEWS}" target="_blank" rel="noopener">Get Our Newsletter</a></li>
+          <li><a href="contact.html#jobs">Jobs</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      Please drink responsibly. You must be 21+ to buy alcohol. ·
+      <a href="privacy.html">Privacy &amp; Text Terms</a> · <a href="credits.html">Photo credits</a>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js?v={VER}"></script>
+</body>
+</html>
+"""
+
+# ---------------------------------------------------------------- HOME
+home = f"""
+<section class="hero" style="background-image:url('img/ig_24.jpg')">
+  <div class="wrap">
+    <p class="eyebrow" style="color:#f5d9a4">North East, PA · Lake Erie Wine Country</p>
+    <h1>Wine, beer and cider in a restored 1800s barn</h1>
+    <p>Taste our wines, craft beers and hard ciders. Stay for food and live music every Friday night and Sunday afternoon.</p>
+    <div class="btn-row">
+      <a class="btn gold" href="visit.html">Plan Your Visit</a>
+      <a class="btn ghost" href="menu.html">See the Menu</a>
+      <a class="btn ghost" href="mug-club.html">Join the Mug Club</a>
+    </div>
+  </div>
+</section>
+
+<section class="quick">
+  <div class="wrap">
+    <div><b>Open today</b><span id="today-hours">See hours below</span> · <a href="visit.html">All hours</a></div>
+    <div><b>Live music</b>Fridays 6–9pm · Sundays 1–4pm · <a href="events.html">Who's playing</a></div>
+    <div><b>Find us</b>{ADDRESS} · <a href="{MAP_LINK}" target="_blank" rel="noopener">Directions</a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">What we make</p>
+      <h2>Something for everyone</h2>
+      <p class="lead">Sweet or dry wine, a cold pint, or a hard cider. Try a flight and find your favorite.</p>
+    </div>
+    <div class="grid three" style="margin-top:28px">
+      <div class="card"><div class="img" style="background-image:url('img/ig_11.jpg')"></div>
+        <div class="body"><h3>Wine</h3><p>Sweet and dry wines made from Lake Erie grapes.</p><a class="more" href="drinks.html#wine">Our wines</a></div></div>
+      <div class="card"><div class="img" style="background-image:url('img/ig_06.jpg')"></div>
+        <div class="body"><h3>Craft Beer</h3><p>12 taps that change with the seasons. IPAs, blondes, seasonals and more.</p><a class="more" href="beer-cider.html">On tap now</a></div></div>
+      <div class="card"><div class="img" style="background-image:url('img/ig_29.jpg')"></div>
+        <div class="body"><h3>Hard Cider</h3><p>Our barn was a cider mill for three generations. Try the Caramel Apple.</p><a class="more" href="beer-cider.html#cider">Our ciders</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap split">
+    <div class="img" style="background-image:url('img/ig_61.jpg')"></div>
+    <div>
+      <p class="eyebrow">Food</p>
+      <h2>Good food to go with your glass</h2>
+      <p>Flatbreads, paninis, wraps, nachos and shareable platters. Lunch specials Monday to Friday, 11am–3pm.</p>
+      <ul class="ticks">
+        <li>Mon &amp; Thu: Sandwiches &amp; paninis $10</li>
+        <li>Tue: Salads $10 · Wed: Wraps $10</li>
+        <li>Fri: $2 off appetizers</li>
+      </ul>
+      <a class="btn" href="menu.html">See the Menu</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split flip">
+    <div class="img" style="background-image:url('img/band-stock.jpg')">{STOCK}</div>
+    <div>
+      <p class="eyebrow">Events</p>
+      <h2>Live music every week</h2>
+      <p><b>Friday nights 6–9pm</b> and <b>Sunday afternoons 1–4pm</b>. Local bands, no cover. {ph("confirm no cover charge")}</p>
+      <p>More Saturday events are coming soon. {ph("Saturday event plan")}</p>
+      <a class="btn" href="events.html">See Who's Playing</a>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Join us</p>
+      <h2>Clubs for wine and beer lovers</h2>
+    </div>
+    <div class="grid two" style="margin-top:28px">
+      <div class="card"><div class="img" style="background-image:url('img/ig_25.jpg')"></div>
+        <div class="body"><h3>Arundel Wine Club</h3><p>4 bottles you choose, 4 times a year. Sweet or Dry club. No fee to join. Pickup parties for members.</p><a class="btn" href="wine-club.html">Join the Wine Club</a></div></div>
+      <div class="card"><div class="img" style="background-image:url('img/ig_16.jpg')"></div>
+        <div class="body"><h3>Mug Club</h3><p>$85 a year. Your own 20 oz mug, a free fill every Wednesday, and a members' party.</p><a class="btn gold" href="mug-club.html">Learn About Mug Club</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta" style="background-image:linear-gradient(rgba(74,20,32,.86),rgba(74,20,32,.86)),url('img/ig_70.jpg')">
+      <h2>Take Arundel home</h2>
+      <p>Order our wines online and ship to your door. Free shipping on 12 bottles or more. Gift cards make a great present.</p>
+      <div class="btn-row">
+        <a class="btn gold" href="{SHOP}" target="_blank" rel="noopener">Shop Wine Online</a>
+        <a class="btn ghost" href="{GIFT}" target="_blank" rel="noopener">Buy Gift Cards</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){{var h=["12pm – 5pm","11am – 6pm","11am – 6pm","11am – 8pm","11am – 6pm","11am – 9pm","11am – 9pm"];
+var el=document.getElementById('today-hours');if(el)el.textContent=h[new Date().getDay()];}})();
+</script>
+"""
+
+# ---------------------------------------------------------------- DRINKS
+drinks = f"""
+<section class="hero short" style="background-image:url('img/ig_48.jpg')">
+  <div class="wrap"><h1>Our Wines</h1><p>Made here in North East, PA.</p></div>
+</section>
+
+<section class="section" id="wine">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Wine</p>
+      <h2>Our Wines</h2>
+      <p>Lake Erie gives us warm falls, so our grapes get extra time to ripen. Our sandy soil helps the flavor too.</p>
+      <p>We make sweet and dry wines. Try a tasting flight at the bar to find your favorite. {ph("wine flight size and price")}</p>
+      <ul class="ticks">
+        <li>Sweet and semi-sweet wines {ph("list wine names")}</li>
+        <li>Dry reds and whites {ph("list wine names")}</li>
+        <li>Free shipping on 12 bottles or more</li>
+      </ul>
+      <div class="btn-row"><a class="btn gold" href="{SHOP}" target="_blank" rel="noopener">Shop Wine Online</a><a class="btn outline" href="wine-club.html">Join the Wine Club</a></div>
+    </div>
+    <div class="img" style="background-image:url('img/ig_78.jpg')"></div>
+  </div>
+  <div class="wrap" style="margin-top:40px">
+    <h3 class="center">Some of our wines</h3>
+    <div class="bottles">{BOTTLES}</div>
+    <p class="center" style="margin-top:12px;color:var(--muted)">New on the shelf: <b>Grüner Veltliner</b>. Rosé fans, try <b>Double Play Rosé</b>.</p>
+    <div class="note" style="margin-top:16px"><strong>Draft note:</strong> Bottle photos are from 2022 (Dropbox). Please confirm which wines we still make, and add one line for each (sweet or dry, what it tastes like). {ph("current wine list")}</div>
+  </div>
+</section>
+
+<section class="section alt" id="where-to-buy">
+  <div class="wrap">
+    <div class="center"><p class="eyebrow">Near you</p><h2>Where to find our wine</h2><p class="lead">Arundel wines are sold at the places on this map.</p></div>
+    <iframe class="map" style="margin-top:20px" src="{RETAIL_MAP}" loading="lazy" title="Stores that sell Arundel wine"></iframe>
+    <p class="center" style="margin-top:14px;color:var(--muted)">We also make wine for <a href="http://www.highkeywine.com" target="_blank" rel="noopener">High Key Wine Co.</a> {ph("confirm how to describe High Key")}</p>
+  </div>
+</section>
+"""
+
+# ---------------------------------------------------------------- SHEET DATA
+# The events/menu Google Sheet is the source of truth. Each tab is read as CSV:
+# from a published-CSV URL in env ARUNDEL_<TAB>_CSV_URL if set, else data/<tab>.csv.
+# Only rows with Status = Approved are shown on the site.
+import csv, io, os, html as _html, datetime as _dt, urllib.request
+DATA = OUT / "data"
+TODAY = _dt.date.today()
+
+def load(tab):
+    url = os.environ.get(f"ARUNDEL_{tab.upper()}_CSV_URL")
+    if url:
+        with urllib.request.urlopen(url, timeout=30) as r:
+            text = r.read().decode("utf-8-sig")
+    else:
+        text = (DATA / f"{tab}.csv").read_text(encoding="utf-8-sig")
+    rows = [{(k or "").strip().lower(): (v or "").strip() for k, v in row.items()}
+            for row in csv.DictReader(io.StringIO(text))]
+    return [r for r in rows if r.get("status", "").lower() == "approved"]
+
+def esc(s):
+    return _html.escape(s or "", quote=True)
+
+def money(p):
+    p = (p or "").replace("$", "").strip()
+    if not p:
+        return ""
+    try:
+        v = float(p)
+    except ValueError:
+        return esc(p)
+    return f"{v:.2f}".rstrip("0").rstrip(".") if v != int(v) else str(int(v))
+
+MENU_ROWS, DRINK_ROWS, SPECIAL_ROWS, EVENT_ROWS = load("menu"), load("drinks"), load("specials"), load("events")
+NEEDS_PRICE = [r["item"] for r in MENU_ROWS + DRINK_ROWS if r.get("price_check", "").upper().startswith(("NEEDS", "CONFIRM"))]
+
+# ---------------------------------------------------------------- MENU
+def item(name, price, desc=""):
+    d = f"<p>{esc(desc)}</p>" if desc else ""
+    p = money(str(price))
+    pr = f'<span class="price">${p}</span>' if p else ""
+    return f'<div class="item"><h3>{esc(name)}</h3>{pr}{d}</div>'
+
+SECTION_NOTES = {
+    "Salad": '<p class="cat-note" style="margin-top:12px"><b>Dressings:</b> Ranch, Italian, Balsamic Vinaigrette, Thousand Island, Toasted Sesame Ginger</p>',
+    "Sandwiches & Wraps": '<p class="cat-note">Served with kettle chips. Swap for a side salad for $3.</p>',
+}
+
+def menu_sections(rows, key, extra=None):
+    order, groups = [], {}
+    for r in rows:
+        g = r.get(key, "")
+        if g not in groups:
+            order.append(g); groups[g] = []
+        groups[g].append(r)
+    out = []
+    for g in order:
+        note = SECTION_NOTES.get(g, "")
+        body = "".join(item(r["item"] + (f" ({r['size']})" if r.get("size") else ""), r.get("price", ""), r.get("description", "")) for r in groups[g])
+        out.append(f'<div class="menu-cat"><h2>{esc(g)}</h2>{note if g != "Salad" else ""}{body}{note if g == "Salad" else ""}</div>')
+    return "".join(out)
+
+def specials_html():
+    return "".join(f'<div class="special"><b>{esc(r["day"])}</b>{esc(r["text"])}</div>' for r in SPECIAL_ROWS)
+
+price_note = (f'<div class="note"><strong>Draft note:</strong> {len(NEEDS_PRICE)} prices still need the 12/15 approved price '
+              f'(marked in the sheet): {esc(", ".join(NEEDS_PRICE))}. Prices do not include 6% PA sales tax.</div>'
+              if NEEDS_PRICE else "")
+
+menu = f"""
+<section class="hero short" style="background-image:url('img/ig_62.jpg')">
+  <div class="wrap"><h1>Food Menu</h1><p>Shareables, sandwiches, wraps and flatbreads.</p></div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    {price_note}
+
+    <div class="center"><p class="eyebrow">Monday – Friday, 11am – 3pm</p><h2>Lunch Specials</h2></div>
+    <div class="specials" style="margin:20px 0 48px">
+      {specials_html()}
+    </div>
+
+    <div class="menu-cols">
+      {menu_sections(MENU_ROWS, "section")}
+      <div class="menu-cat">
+        <h2>Seasonal Specials</h2>
+        <p class="cat-note">We have rotating seasonal specials. Call <a href="{PHONE_LINK}">{PHONE}</a> or ask your server. {ph("list current specials, or remove")}</p>
+      </div>
+      {menu_sections(DRINK_ROWS, "group")}
+    </div>
+
+    <p style="color:var(--muted);font-size:.92rem">*Gluten free crackers are available for $2 extra. All food is made in a kitchen that also handles gluten.</p>
+    <div class="btn-row" style="margin-top:20px"><a class="btn" href="visit.html">Plan Your Visit</a><a class="btn outline" href="drinks.html">See Our Drinks</a></div>
+  </div>
+</section>
+"""
+
+
+# ---------------------------------------------------------------- BEER & CIDER (tap list from the sheet's "taps" tab)
+def load_taps():
+    url = os.environ.get("ARUNDEL_TAPS_CSV_URL")
+    p = DATA / "taps.csv"
+    if url:
+        with urllib.request.urlopen(url, timeout=30) as r:
+            text = r.read().decode("utf-8-sig")
+    elif p.exists():
+        text = p.read_text(encoding="utf-8-sig")
+    else:
+        return []
+    rows = [{(k or "").strip().lower(): (v or "").strip() for k, v in row.items()}
+            for row in csv.DictReader(io.StringIO(text))]
+    rows = [r for r in rows if r.get("status", "").lower() in ("on tap", "coming soon") and r.get("name")]
+    def key(r):
+        try: return (r["status"].lower() != "on tap", int(r.get("tap") or 99))
+        except ValueError: return (r["status"].lower() != "on tap", 99)
+    return sorted(rows, key=key)
+
+UNTAPPD = "https://untappd.com/ArundelCellarsAndBrewingCo"
+import urllib.parse, json as _json, re as _re, time as _time
+# Untappd fill-in: for each tap, find its Untappd page (the untappd column, or a name match on our
+# brewery's beer list) and fill any blank style / abv / description, plus IBU and rating.
+# A few page reads per build, cached 7 days in data/untappd-cache.json. Sheet values always win.
+_UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 Chrome/120 Safari/537.36"}
+_CACHE_F = DATA / "untappd-cache.json"
+_CACHE = _json.loads(_CACHE_F.read_text()) if _CACHE_F.exists() else {}
+
+def _get(url):
+    c = _CACHE.get(url)
+    if c and _time.time() - c["t"] < 7 * 86400:
+        return c["html"]
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=_UA), timeout=20) as r:
+            h = r.read().decode("utf-8", "replace")
+    except Exception as e:
+        print("untappd read failed:", url, e)
+        return c["html"] if c else ""
+    _CACHE[url] = {"t": _time.time(), "html": h}
+    return h
+
+def _txt(x):
+    return _html.unescape(_re.sub(r"<[^>]+>", "", x or "")).replace("Show Less", "").strip()
+
+def _norm(n):
+    return _re.sub(r"[^a-z0-9]", "", (n or "").lower())
+
+def untappd_fill(rows):
+    if not rows:
+        return rows
+    lst = _get(UNTAPPD + "/beer")
+    names = {}
+    for href, name in _re.findall(r'href="(/b/[^"]+)"[^>]*>([^<]+)<', lst):
+        names.setdefault(_norm(_txt(name)), "https://untappd.com" + href)
+    for r in rows:
+        url = r.get("untappd") or names.get(_norm(r.get("name")))
+        if not url:
+            continue
+        r["untappd"] = url
+        h = _get(url)
+        f = {}
+        for k in ("style", "abv", "ibu"):
+            m = _re.search(r'<p class="%s">(.*?)</p>' % k, h, _re.S)
+            f[k] = _txt(m.group(1)) if m else ""
+        m = _re.search(r'class="beer-descrption-read-less"[^>]*>(.*?)</div>', h, _re.S)
+        f["description"] = _txt(m.group(1)) if m else ""
+        m = _re.search(r'<span class="num">\(([\d.]+)\)', h)
+        f["rating"] = m.group(1) if m else ""
+        f["abv"] = f["abv"].replace(" ABV", "").replace("N/A", "").strip()
+        f["ibu"] = f["ibu"].replace("N/A", "").strip()
+        for k in ("abv", "ibu"):
+            if not _re.search(r"\d", f[k]):
+                f[k] = ""
+        for k, v in f.items():
+            if v and not r.get(k):
+                r[k] = v
+    _CACHE_F.write_text(_json.dumps(_CACHE))
+    return rows
+
+TAP_ROWS = load_taps() if os.environ.get("UNTAPPD_FILL") == "0" else untappd_fill(load_taps())  # the sheet fills Untappd itself; the GitHub job sets UNTAPPD_FILL=0
+
+def tap_cards(kind_filter):
+    out = []
+    for r in TAP_ROWS:
+        if (r.get("kind", "").lower() == "cider") != (kind_filter == "cider"):
+            continue
+        meta = " · ".join(x for x in (r.get("style"), (r["abv"] + ("" if r["abv"].endswith("%") else "%")) if r.get("abv") else "",
+                                       r.get("ibu", ""), (f'Untappd rating {r["rating"]} / 5') if r.get("rating") else "") if x)
+        soon = '<span class="tag">Coming soon</span> ' if r["status"].lower() == "coming soon" else ""
+        pr = f'<span class="price">${money(r["price"])}</span>' if r.get("price") else ""
+        pour = f' ({esc(r["pour"])})' if r.get("pour") else ""
+        d = f"<p>{esc(r.get('description'))}</p>" if r.get("description") else ""
+        ut = r.get("untappd") or ("https://untappd.com/search?q=" + urllib.parse.quote_plus("Arundel " + r["name"]))
+        link = f'<p><a class="more" href="{esc(ut)}" target="_blank" rel="noopener">See it on Untappd</a></p>'
+        out.append(f'<div class="item"><h3>{soon}{esc(r["name"])}{pour}</h3>{pr}<p class="cat-note">{esc(meta)}</p>{d}{link}</div>')
+    return "".join(out) or '<p class="cat-note">Ask your bartender what is pouring today.</p>'
+
+beercider = f"""
+<section class="hero short" style="background-image:url('img/ig_06.jpg')">
+  <div class="wrap"><h1>Beer &amp; Cider</h1><p>Brewed here. The taps change all the time.</p></div>
+</section>
+
+<section class="section" id="on-tap">
+  <div class="wrap">
+    <div class="center"><p class="eyebrow">Updated by our brew crew</p><h2>On tap now</h2>
+      <p class="lead">Check in and rate our beers on <a href="{UNTAPPD}" target="_blank" rel="noopener">Untappd</a>.</p></div>
+    <div class="menu-cols" style="margin-top:24px">
+      <div class="menu-cat"><h2>Beer</h2>{tap_cards("beer")}</div>
+      <div class="menu-cat"><h2>Cider</h2>{tap_cards("cider")}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="beer">
+  <div class="wrap split flip">
+    <div>
+      <p class="eyebrow">Craft Beer</p>
+      <h2>What's on tap?</h2>
+      <p>We have a 12-tap draft system that changes with the seasons. There is always something for beer beginners, IPA lovers, and seasonal fans.</p>
+      <ul class="ticks">
+        <li><b>Flight:</b> four 6 oz pours of your choice</li>
+        <li><b>Pint:</b> 16 oz glass</li>
+        <li><b>To go:</b> 2 liter growler or 32 oz crowler can</li>
+      </ul>
+      <p>Coming for one special beer? Some are seasonal. Call first to check: <a href="{PHONE_LINK}">{PHONE}</a>.</p>
+    </div>
+    <div class="img" style="background-image:url('img/ig_77.jpg')"></div>
+  </div>
+</section>
+
+<section class="section" id="cider">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Hard Cider</p>
+      <h2>Cider from a cider mill</h2>
+      <p>Our barn was a cider mill for three generations. Today we make hard cider again. Our ciders are gluten free.</p>
+      <p>Fan favorite: <b>Caramel Apple</b> hard cider (seasonal). See what's pouring now in the tap list above.</p>
+    </div>
+    <div class="img" style="background-image:url('img/ig_43.jpg')"></div>
+  </div>
+</section>
+
+"""
+
+# ---------------------------------------------------------------- EVENTS
+def _d(s):
+    s = (s or "").strip()
+    for fmt in ("%Y-%m-%d", "%m/%d/%Y", "%m/%d/%y"):
+        try:
+            return _dt.datetime.strptime(s, fmt).date()
+        except ValueError:
+            pass
+    return None
+
+UPCOMING = sorted((r for r in EVENT_ROWS if _d(r.get("date", "")) and _d(r["date"]) >= TODAY), key=lambda r: r["date"])
+CLOSED = [r for r in UPCOMING if r.get("type", "").lower() == "closed"]
+
+def _label(r, wd):
+    d = _d(r["date"])
+    return f"{wd} {d.month}/{d.day}"
+
+def series(kind, wd_num, wd):
+    rows = [r for r in UPCOMING if r.get("type", "").lower() == kind]
+    rows += [r for r in CLOSED if _d(r["date"]).weekday() == wd_num]
+    rows.sort(key=lambda r: r["date"])
+    return [(_label(r, wd), "Closed" if r.get("type", "").lower() == "closed" else r.get("performer") or r.get("title", ""))
+            for r in rows[:12]]
+
+FRI, SUN = series("friday music", 4, "Fri"), series("sunday music", 6, "Sun")
+SPECIAL_EVENTS = [r for r in UPCOMING if r.get("type", "").lower() not in ("friday music", "sunday music", "closed")]
+
+def sched(rows):
+    if not rows:
+        return '<li><span>More dates soon</span><span></span></li>'
+    return "".join(
+        f'<li class="{"closed" if b == "Closed" else ""}"><span>{esc(d)}</span><span>{esc(b)}</span></li>' for d, b in rows)
+
+def event_cards():
+    out = []
+    for r in SPECIAL_EVENTS:
+        d = _d(r["date"])
+        when = d.strftime("%B ") + str(d.day) + d.strftime(", %Y")
+        t = " – ".join(x for x in (r.get("start"), r.get("end")) if x)
+        img = r.get("photo") or "img/ig_33.jpg"
+        link = f'<a class="btn" href="{esc(r["link"])}" target="_blank" rel="noopener">Details</a>' if r.get("link") else ""
+        out.append(f'<div class="card"><div class="img" style="background-image:url(\'{esc(img)}\')"></div>'
+                   f'<div class="body"><p class="eyebrow">{when}{" · " + esc(t) if t else ""}</p><h3>{esc(r.get("title") or r.get("performer"))}</h3>'
+                   f'<p>{esc(r.get("description", ""))}</p>{link}</div></div>')
+    return "".join(out)
+
+events = f"""
+<section class="hero short" style="background-image:url('img/ig_77.jpg')">
+  <div class="wrap"><h1>Events &amp; Live Music</h1><p>Live music every Friday night and Sunday afternoon.</p>
+  <div class="btn-row"><a class="btn gold" href="#music">This Month's Music</a><a class="btn ghost" href="#saturdays">Saturday Events</a></div></div>
+</section>
+
+<section class="section" id="music">
+  <div class="wrap">
+    <div class="center"><p class="eyebrow">Indoors · Winter 2026–27</p><h2>Live Music Schedule</h2><p class="lead">Come for a glass, stay for the band.</p></div>
+    <div class="grid two" style="margin-top:24px">
+      <div class="sched"><h3>Friday Night Music <small>6pm – 9pm</small></h3><ul>{sched(FRI)}</ul></div>
+      <div class="sched"><h3>Sunday Afternoon Music <small>1pm – 4pm</small></h3><ul>{sched(SUN)}</ul></div>
+    </div>
+    <p class="center" style="color:var(--muted);font-size:.9rem;margin-top:16px">Schedule updated {TODAY.strftime("%B")} {TODAY.day}, {TODAY.year}. Bands can change; call {PHONE} to check.</p>
+  </div>
+</section>
+
+<section class="section alt" id="saturdays">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">New</p>
+      <h2>Saturday Events</h2>
+      <p>We are adding more Saturday events. Watch this page and our Facebook for dates.</p>
+      <ul class="ticks">
+        <li>{ph("event name, date and time")}</li>
+        <li>{ph("event name, date and time")}</li>
+        <li>{ph("event name, date and time")}</li>
+      </ul>
+      <a class="btn" href="{NEWS}" target="_blank" rel="noopener">Get Event News by Email</a>
+    </div>
+    <div class="img" style="background-image:url('img/ig_33.jpg')"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="center"><h2>Coming Up</h2></div>
+    <div class="grid two" style="margin-top:24px">
+      {event_cards()}
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap center">
+    <h2>Plan a party with us</h2>
+    <p class="lead">Birthdays, showers, work parties and more. Groups of 10+ please call ahead.</p>
+    <div class="btn-row"><a class="btn" href="contact.html#private-events">Private Events</a><a class="btn outline" href="{PHONE_LINK}">Call {PHONE}</a></div>
+  </div>
+</section>
+"""
+
+# ---------------------------------------------------------------- WINE CLUB (restyled from 'Arundel Wine Club page.html')
+def _ico(paths):
+    return ('<svg class="ico" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" '
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>')
+ICON = {
+    "flight": _ico('<path d="M4 4h4l-.5 5a1.5 1.5 0 0 1-3 0z"/><path d="M6 10.5V18M4.5 18h3"/><path d="M10 4h4l-.5 5a1.5 1.5 0 0 1-3 0z"/><path d="M12 10.5V18M10.5 18h3"/><path d="M16 4h4l-.5 5a1.5 1.5 0 0 1-3 0z"/><path d="M18 10.5V18M16.5 18h3"/><path d="M3 21h18"/>'),
+    "tag": _ico('<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/><path d="M10 16l6-6"/>'),
+    "party": _ico('<circle cx="8" cy="8" r="2.5"/><circle cx="16" cy="8" r="2.5"/><path d="M3.5 19a4.5 4.5 0 0 1 9 0M11.5 19a4.5 4.5 0 0 1 9 0"/>'),
+    "star": _ico('<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>'),
+    "ticket": _ico('<path d="M3 8V6h18v2a2 2 0 0 0 0 4v2a2 2 0 0 0 0 4v0H3v-4a2 2 0 0 0 0-4z" transform="translate(0 -1)"/><path d="M14 6v12" stroke-dasharray="2 2"/>'),
+    "mug": _ico('<path d="M5 6h10v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M15 9h2.5a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H15"/><path d="M8 9v8M11.5 9v8"/>'),
+    "gift": _ico('<rect x="3.5" y="9" width="17" height="11" rx="1"/><path d="M2.5 9h19M12 9v11"/><path d="M12 9C9 9 7 7.5 7.5 5.5S11 5 12 9zM12 9c3 0 5-1.5 4.5-3.5S13 5 12 9z"/>'),
+}
+def bottles(names):
+    return "".join(f'<img src="img/wines/{_slug(n)}.jpg" alt="{n} bottle">' for n in names)
+
+wineclub = f"""
+<section class="hero short" style="background-image:url('img/ig_77.jpg')">
+  <div class="wrap">
+    <h1>The Arundel Wine Club</h1>
+    <p>Four of our wines, four times a year, plus member perks every time you visit. No fee to join. Cancel anytime.</p>
+    <div class="btn-row"><a class="btn gold" href="#clubs">Choose Your Club</a></div>
+  </div>
+</section>
+
+<section class="section" id="clubs">
+  <div class="wrap">
+    <div class="offer">
+      <div class="offer-ico">{ICON['gift']}</div>
+      <div>
+        <p class="eyebrow">Founding Member offer</p>
+        <p class="offer-text">Join by <b>February 1, 2027</b> and get a <b>free bottle</b> with your first shipment.</p>
+        <span class="ph">[PLACEHOLDER – board to approve]</span>
+      </div>
+    </div>
+
+    <div class="center"><h2>Pick your club</h2>
+    <p class="lead">Every shipment has 4 bottles. Choose your own wines, or let us pick for you. Pick them up at a members' party or have them shipped.</p></div>
+    <div class="grid two" style="margin-top:24px">
+      <div class="tier">
+        <div class="tier-bottles">{bottles(["Blossom", "Wild Child", "Young Love"])}</div>
+        <h3>Sweet Club</h3>
+        <p class="tag">Our sweet and semi-sweet wines</p>
+        <p class="price">about $47 <small>/ shipment</small></p>
+        <ul class="ticks"><li>4 bottles each shipment</li><li>February, May, August, November</li><li>10% below tasting room prices</li><li>All member perks below</li></ul>
+        <a class="btn" data-join href="{SHOP}" target="_blank" rel="noopener">Join the Sweet Club</a>
+      </div>
+      <div class="tier dry">
+        <div class="tier-bottles">{bottles(["Noiret", "Handsome Cab", "Riesling"])}</div>
+        <h3>Dry Club</h3>
+        <p class="tag">Our dry reds and whites</p>
+        <p class="price">about $65–75 <small>/ shipment</small></p>
+        <ul class="ticks"><li>4 bottles each shipment</li><li>February, May, August, November</li><li>10% below tasting room prices</li><li>All member perks below</li></ul>
+        <a class="btn gold" data-join href="{SHOP}" target="_blank" rel="noopener">Join the Dry Club</a>
+      </div>
+    </div>
+    <p class="center" style="margin-top:10px;color:var(--muted);font-size:.85rem">Bottles shown are examples. {ph("confirm which wines go in each club")}</p>
+
+    <div class="helper">
+      <h3>Not sure which club?</h3>
+      <p>Love <b>Wild Child</b> or <b>Young Love</b>? Try the <b>Sweet Club</b>.<br>
+      Prefer <b>Chambourcin</b> or <b>Riesling</b>? Try the <b>Dry Club</b>.<br>
+      <span class="ph">[PLACEHOLDER – confirm sweet/dry styles]</span></p>
+      <p>Still not sure? Ask for a tasting flight at the bar. Our staff will help you choose.</p>
+    </div>
+
+    <div class="note" style="margin-top:24px"><strong>Draft note:</strong> Join buttons go to the Vinoshipper shop for now. <b>Plan:</b> build the Vinoshipper club sign-up form into this page (Vinoshipper Injector) instead of linking out, so sign-ups from each bartender's QR link can be counted for the staff leaderboard.</div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap">
+    <div class="center"><h2>Member perks</h2><p class="lead">Good every time you visit, all year.</p></div>
+    <div class="grid three" style="margin-top:24px">
+      <div class="perk"><div class="icon">{ICON['flight']}</div><h3>Free flight for two</h3><p>A free tasting flight for you and one guest on every visit.</p></div>
+      <div class="perk"><div class="icon">{ICON['tag']}</div><h3>10% off bottles</h3><p>Save on every bottle you buy, in the tasting room or online.</p></div>
+      <div class="perk"><div class="icon">{ICON['party']}</div><h3>Pickup parties</h3><p>A members' party each quarter with food, music, and new releases.</p></div>
+      <div class="perk"><div class="icon">{ICON['star']}</div><h3>First access</h3><p>Be first to try barrel-aged and limited wines.</p></div>
+      <div class="perk"><div class="icon">{ICON['ticket']}</div><h3>Event savings</h3><p>Member pricing on tickets for Arundel events.</p></div>
+      <div class="perk"><div class="icon">{ICON['mug']}</div><h3>Mug Club bonus</h3><p>Join both clubs and save on your Mug Club membership.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="center"><h2>How it works</h2><p class="lead">Joining takes two minutes.</p></div>
+    <div class="grid three steps" style="margin-top:20px">
+      <div class="step"><h3>Choose a club</h3><p>Sweet or Dry. Sign up online or ask at the bar.</p></div>
+      <div class="step"><h3>Pick your wines</h3><p>A week before each shipment we email you our picks. Keep them, or swap in any wines you like.</p></div>
+      <div class="step"><h3>Pick up or ship</h3><p>Come to the members' party, pick up any time, or have it shipped to you.</p></div>
+    </div>
+    <p class="center" style="margin-top:12px">Next pickup party: {ph("date and time")}</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta" style="background-image:linear-gradient(rgba(74,20,32,.84),rgba(74,20,32,.84)),url('img/ig_78.jpg')">
+      <p class="eyebrow" style="color:#f5d9a4">Holiday gift idea</p>
+      <h2>Give it as a gift</h2>
+      <p>A Wine Club membership is a gift they will enjoy all year. Ask at the bar, or call us at <b>{PHONE}</b>.</p>
+      <div class="btn-row"><a class="btn gold" href="{PHONE_LINK}">Call {PHONE}</a><a class="btn ghost" href="visit.html">Visit Us</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap" style="max-width:780px">
+    <h2 class="center">Questions</h2>
+    <details><summary>Is there a fee to join?</summary><p>No. You only pay for your wine each shipment. You can cancel anytime.</p></details>
+    <details><summary>Can I choose my wines?</summary><p>Yes. About a week before each shipment we email you our picks. Click the link to swap in any wines you like. If you do nothing, we send our picks. You can also switch between the Sweet and Dry clubs.</p></details>
+    <details><summary>Do I have to pick up my wine?</summary><p>No. You can pick up at the members' party, pick up any time during open hours, or have it shipped. Shipping costs extra.</p></details>
+    <details><summary>When is my card charged?</summary><p>When your shipment is ready, in February, May, August, and November. We email you before each one.</p></details>
+    <details><summary>Can I give it as a gift?</summary><p>Yes. A wine club membership makes a great gift. Ask at the bar or call us at {PHONE}.</p></details>
+    <details><summary>Do I have to be 21?</summary><p>Yes. Members and anyone picking up or receiving wine must be 21 or older.</p></details>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Ready to join?</h2>
+      <p>Sign up online, or ask any of our staff on your next visit.</p>
+      <div class="btn-row">
+        <a class="btn gold" data-join href="{SHOP}" target="_blank" rel="noopener">Join the Sweet Club</a>
+        <a class="btn gold" data-join href="{SHOP}" target="_blank" rel="noopener">Join the Dry Club</a>
+      </div>
+    </div>
+    <p class="center" style="margin-top:16px;color:var(--muted);font-size:.9rem">Prices are about 10% below tasting room prices and change with the wines in each shipment. PA sales tax applies. Shipping is extra. Must be 21+.</p>
+  </div>
+</section>
+<script>
+// Bartender QR codes add ?utm_source=...&utm_campaign=<name>. Keep those tags on the Join links.
+(function(){{var q=new URLSearchParams(location.search),t=[];q.forEach(function(v,k){{if(k.indexOf('utm_')===0)t.push([k,v])}});
+if(!t.length)return;document.querySelectorAll('a[data-join]').forEach(function(a){{try{{var u=new URL(a.href);t.forEach(function(p){{u.searchParams.set(p[0],p[1])}});a.href=u.toString()}}catch(e){{}}}});}})();
+</script>
+"""
+
+# ---------------------------------------------------------------- MUG CLUB
+mugclub = f"""
+<section class="hero short" style="background-image:url('img/ig_16.jpg')">
+  <div class="wrap"><h1>Mug Club</h1><p>$85 a year. Your own mug, free fills, and members-only perks.</p>
+  <div class="btn-row"><a class="btn gold" href="#join">How to Join</a></div></div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">{ph("2027")} Mug Club · $85 a year</p>
+      <h2>What you get</h2>
+      <ul class="ticks">
+        <li>Your own <b>20 oz mug</b></li>
+        <li><b>One free fill every Wednesday</b> (11am – 8pm)</li>
+        <li><b>Extra 4 oz free:</b> order any 16 oz draft and we pour it in your 20 oz mug</li>
+        <li><b>Half-price appetizer</b> on the first Wednesday of each month</li>
+        <li><b>Mug Club party</b> once a year, for members and their guests</li>
+        <li>Arundel Mug Club T-shirt {ph("confirm T-shirt is still included")}</li>
+        <li>Keep your mug at the end of the year {ph("confirm")}</li>
+      </ul>
+      <p><b>Prefer wine?</b> Get the same perks with a 6 oz pour of wine instead.</p>
+    </div>
+    <div class="img" style="background-image:url('img/ig_06.jpg')"></div>
+  </div>
+  <div class="wrap" style="margin-top:24px">
+    <div class="note"><strong>Draft note:</strong> The current Mug Club page and Events page list the perks a little differently (T-shirt and keeping the glass are only on the Events page). Please confirm the final list. Wine Club members get a Mug Club discount {ph("how much?")}.</div>
+  </div>
+</section>
+
+<section class="section alt" id="join">
+  <div class="wrap center">
+    <h2>How to join</h2>
+    <p class="lead">Stop in at the bar or call us to sign up. {ph("add online sign-up link if we sell it in Toast")}</p>
+    <div class="btn-row"><a class="btn" href="{PHONE_LINK}">Call {PHONE}</a><a class="btn outline" href="visit.html">Hours &amp; Directions</a></div>
+  </div>
+</section>
+"""
+
+# ---------------------------------------------------------------- VISIT
+visit = f"""
+<section class="hero short" style="background-image:url('img/ig_60.jpg')">
+  <div class="wrap"><h1>Visit Us</h1><p>{ADDRESS}</p>
+  <div class="btn-row"><a class="btn gold" href="{MAP_LINK}" target="_blank" rel="noopener">Get Directions</a><a class="btn ghost" href="{PHONE_LINK}">Call {PHONE}</a></div></div>
+</section>
+
+<section class="section">
+  <div class="wrap grid two" style="align-items:start">
+    <div>
+      <h2>Hours</h2>
+      {hours_table()}
+      <p style="margin-top:14px;color:var(--muted)">Lunch specials Mon–Fri, 11am–3pm. Live music Fridays 6–9pm and Sundays 1–4pm.</p>
+      <p style="color:var(--muted)">Holiday hours: {ph("holiday closures")}</p>
+    </div>
+    <div>
+      <h2>Find us</h2>
+      <iframe class="map" src="{MAP_EMBED}" loading="lazy" title="Map to Arundel Cellars"></iframe>
+      <p style="margin-top:12px"><b>{ADDRESS}</b><br>On Route 20 (East Main Road), east of the town of North East. About 20 minutes from Erie. {ph("check driving directions and parking info")}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap split">
+    <div class="img" style="background-image:url('img/ig_75.jpg')"></div>
+    <div>
+      <h2>Good to know</h2>
+      <ul class="ticks">
+        <li>No reservations needed. Groups of 10 or more, please call ahead.</li>
+        <li>Gluten free crackers and bread on request. All our wines and hard ciders are gluten free.</li>
+        <li>Leashed dogs welcome on our patios and outdoor areas.</li>
+        <li>You must be 21+ to drink. Kids welcome with an adult? {ph("confirm kids policy")}</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap" style="max-width:780px">
+    <h2 class="center">Questions</h2>
+    <details><summary>Do you take reservations?</summary><p>We don't take normal reservations. If you are bringing a group of 10 or more, please call us first at {PHONE}. This helps us have enough staff, and we can suggest a time that does not overlap with other large groups.</p></details>
+    <details><summary>Do you have gluten free options?</summary><p>Yes. Our kitchen has gluten free crackers and bread on request. All of our wines and hard ciders are gluten free.</p></details>
+    <details><summary>Are you dog friendly?</summary><p>We love dogs! Dogs must stay on a leash and stay outside, on one of our patios or in the open area behind the building.</p></details>
+    <details><summary>Can I buy wine to take home?</summary><p>Yes. Buy bottles at the bar, or <a href="{SHOP}" target="_blank" rel="noopener">order online</a> and we ship to you. Free shipping on 12 bottles or more.</p></details>
+    <details><summary>Do you sell gift cards?</summary><p>Yes. <a href="{GIFT}" target="_blank" rel="noopener">Buy gift cards online</a> or at the bar.</p></details>
+  </div>
+</section>
+"""
+
+# ---------------------------------------------------------------- ABOUT
+about = f"""
+<section class="hero short" style="background-image:url('img/ig_23.jpg')">
+  <div class="wrap"><h1>Our Story</h1><p>A family winery in a restored 1800s cider barn.</p></div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Our building</p>
+      <h2>Why "Arundel"?</h2>
+      <p>Our barn was built in the late 1800s and was a cider mill for many years.</p>
+      <p>In 1921, Frank Shultz bought the barn, the apple orchards and the vineyards. He had just come home from World War I. In England he had seen a beautiful castle called <b>Arundel</b>. He painted it on the side of his barn, with his business name, Shultz Farm. The cider mill ran for three generations.</p>
+      <p>In 2012 our family bought the farm. Like "Grandpa Shultz," we loved the castle. This barn was our castle too, so we named our business Arundel Cellars &amp; Brewing Co.</p>
+    </div>
+    <div class="grid two">
+      <figure class="then"><img src="img/old-arundel-2012.jpg" alt="The barn in 2012, before the remodel"><figcaption>The barn in 2012</figcaption></figure>
+      <figure class="then"><img src="img/arundel-2014.jpg" alt="The barn after the remodel in 2014"><figcaption>After the remodel, 2014</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap split flip">
+    <div>
+      <p class="eyebrow">The remodel</p>
+      <h2>Bringing the barn back</h2>
+      <p>We started restoring the orchards and vineyards in May 2012. Work on the barn started in December 2012. We opened our doors in 2014, and we celebrated 10 years in 2024.</p>
+    </div>
+    <div class="own-photo">Place for a small gallery of remodel photos<br>(from the current "The Remodel" page)</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div class="img" style="background-image:url('img/ig_24.jpg')"></div>
+    <div>
+      <p class="eyebrow">Our place</p>
+      <h2>Lake Erie Wine Country</h2>
+      <p>We are in the largest grape growing area east of the Rocky Mountains. Lake Erie keeps our falls warm, so our grapes have more time to ripen. Our sandy soil adds flavor and drains well.</p>
+      <p>We are proud members of <a href="http://www.lakeeriewinecountry.org/" target="_blank" rel="noopener">Lake Erie Wine Country</a>, which promotes the wineries along the south shore of Lake Erie.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="wrap split flip">
+    <div class="img" style="background-image:url('img/ig_50.jpg')"></div>
+    <div>
+      <p class="eyebrow">Our people</p>
+      <h2>Four families, one dream team</h2>
+      <p>Arundel is run by four families with a long history in wine and grape growing. Together we have over 100 years of experience.</p>
+      <p>Our goal is simple: make great wine and beer, keep the room warm and welcoming, and make every guest feel at home.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2 class="center">In the news</h2>
+    <div class="grid two" style="margin-top:20px">
+      <div class="card"><div class="body"><p class="eyebrow">Ballpark Digest · 2019</p><h3>SeaWolves partner with Arundel Cellars</h3><p>Our wine partnership with the Erie SeaWolves.</p>
+        <a class="more" href="https://ballparkdigest.com/2019/04/26/seawolves-partner-with-arundel-cellars-brewing-company-on-wine-initiatives/" target="_blank" rel="noopener">Read the story</a></div></div>
+      <div class="card"><div class="body"><p class="eyebrow">YourErie</p><h3>Arundel Cellars team up with the Erie SeaWolves</h3><p>TV news story about the partnership.</p>
+        <a class="more" href="https://www.yourerie.com/sports/arundel-cellars-team-up-with-the-erie-seawolves/1955612511" target="_blank" rel="noopener">Read the story</a></div></div>
+    </div>
+    <p class="center" style="margin-top:18px">Our sister brand: <a href="http://www.highkeywine.com" target="_blank" rel="noopener">High Key Wine Co.</a> {ph("one line about High Key")}</p>
+  </div>
+</section>
+"""
+
+# ---------------------------------------------------------------- CONTACT
+contact = f"""
+<section class="hero short" style="background-image:url('img/ig_10.jpg')">
+  <div class="wrap"><h1>Contact &amp; Private Events</h1><p>We'd love to hear from you.</p></div>
+</section>
+
+<section class="section">
+  <div class="wrap grid two" style="align-items:start">
+    <div>
+      <h2>Get in touch</h2>
+      <p><b>Phone:</b> <a href="{PHONE_LINK}">{PHONE}</a><br><b>Email:</b> <a href="mailto:{EMAIL}">{EMAIL}</a><br><b>Address:</b> {ADDRESS}</p>
+      <p><a href="{FB}" target="_blank" rel="noopener">Facebook</a> · <a href="{IG}" target="_blank" rel="noopener">Instagram</a></p>
+      <p><a class="btn outline" href="{NEWS}" target="_blank" rel="noopener">Sign Up for Our Newsletter</a></p>
+    </div>
+    <div>
+      <div class="note"><strong>Draft note:</strong> This form does not send yet. It needs a form service (the website builder's own form, or a free tool like Formspree) when the site goes live.</div>
+      <form onsubmit="alert('Draft only – this form does not send yet.');return false;">
+        <div class="field"><label for="n">Name</label><input id="n" required></div>
+        <div class="field"><label for="e">Email</label><input id="e" type="email" required></div>
+        <div class="field"><label for="t">Topic</label><select id="t"><option>General question</option><option>Private event</option><option>Wine Club</option><option>Mug Club</option><option>Job</option></select></div>
+        <div class="field"><label for="m">Message</label><textarea id="m" required></textarea></div>
+        <button class="btn" type="submit">Send</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="private-events">
+  <div class="wrap split">
+    <div class="img" style="background-image:url('img/ig_78.jpg')"></div>
+    <div>
+      <p class="eyebrow">Private Events</p>
+      <h2>Host your party at Arundel</h2>
+      <p>Birthdays, showers, rehearsal dinners, work parties and more.</p>
+      <ul class="ticks">
+        <li>Space: {ph("rooms or areas you can book")}</li>
+        <li>Group size: {ph("max guests")}</li>
+        <li>Food and drink packages: {ph("options and prices")}</li>
+        <li>Booking fee or minimum: {ph("details")}</li>
+      </ul>
+      <p>To ask about a date, call <a href="{PHONE_LINK}">{PHONE}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="jobs">
+  <div class="wrap split flip">
+    <div class="img" style="background-image:url('img/ig_50.jpg')"></div>
+    <div>
+      <p class="eyebrow">Jobs</p>
+      <h2>Work with us</h2>
+      <p>We are hiring part-time <b>bar and kitchen staff</b>. {ph("confirm open jobs")}</p>
+      <ul class="ticks">
+        <li>You love hospitality and helping guests</li>
+        <li>You are on time, friendly and hard-working</li>
+        <li>You have bar or restaurant experience</li>
+        <li>You enjoy great wine and beer</li>
+      </ul>
+      <p>To apply, email your resume or application to <a href="mailto:{EMAIL}">{EMAIL}</a>, or bring it to the winery. {ph("link the Employment Application .docx from the current site")}</p>
+    </div>
+  </div>
+</section>
+"""
+
+# ---------------------------------------------------------------- PRIVACY (copied from current privacy-policy.html)
+privacy = f"""
+<section class="section">
+  <div class="wrap" style="max-width:800px">
+    <h1>Privacy &amp; Text Message Terms</h1>
+    <div class="note"><strong>Draft note:</strong> Copied from the current Privacy Policy page, which only has text-message terms. It has a broken "[Link to SMS privacy policy]" and lists Adam@arundelcellars.com as the contact. A real privacy policy should be added. {ph("full privacy policy")}</div>
+    <p><b>Arundel Cellars &amp; Brewing Co.</b> · 11727 E Main Rd, North East, PA 16428-3635</p>
+    <h3>General</h3>
+    <p>When you opt in to the service, we will send you a message to confirm your signup.</p>
+    <p>By opting in to messages, you agree to receive recurring automated marketing and informational text messages from Arundel Cellars &amp; Brewing Co. Automated messages may be sent using an automatic telephone dialing system to the mobile telephone number you provided when signing up or any other number that you designate.</p>
+    <p>Message frequency varies, and additional mobile messages may be sent periodically based on your interaction with Arundel Cellars &amp; Brewing Co. Arundel Cellars &amp; Brewing Co. reserves the right to alter the frequency of messages sent at any time to increase or decrease the total number of sent messages. Arundel Cellars &amp; Brewing Co. also reserves the right to change the short code or phone number where messages are sent.</p>
+    <p>Message and data rates may apply. If you have any questions about your text plan or data plan, it is best to contact your wireless provider. Your wireless provider is not liable for delayed or undelivered messages.</p>
+    <p>Your consent to receive marketing messages is not a condition of purchase.</p>
+    <h3>Carriers</h3><p>Carriers are not liable for delayed or undelivered messages.</p>
+    <h3>Cancellation</h3><p>You can cancel any time by texting "STOP". After you send the SMS message "STOP", we will send you a message to confirm that you have been unsubscribed and no more messages will be sent. If you would like to receive messages from Arundel Cellars &amp; Brewing Co. again, just sign up as you did the first time and we will start sending messages to you again.</p>
+    <h3>Info</h3><p>Text "HELP" at any time and we will respond with instructions on how to unsubscribe. For support, email us at {ph("support email")}.</p>
+    <h3>Transfer of Number</h3><p>You agree that before changing your mobile number or transferring your mobile number to another individual, you will either reply "STOP" from the original number or notify us of your old number at {ph("support email")}. The duty to inform us based on the above events is a condition of using this service to receive messages.</p>
+    <h3>Privacy</h3><p>If you have any questions about your data or our privacy practices, please see our {ph("SMS privacy policy link")}.</p>
+    <h3>Messaging Terms Changes</h3><p>We reserve the right to change or terminate our messaging program at any time. We also reserve the right to update these Messaging Terms at any time. Such changes will be effective immediately upon posting. Your continued enrollment following such changes shall constitute your acceptance of such changes.</p>
+  </div>
+</section>
+"""
+
+# ---------------------------------------------------------------- CREDITS
+credits = f"""
+<section class="section">
+  <div class="wrap" style="max-width:900px">
+    <h1>Photo Credits</h1>
+    <p>All photos on this draft are Arundel's own:</p>
+    <ul class="ticks">
+      <li><b>Arundel Instagram</b> (@arundelcellarsbrewing), posts from about 2024 to 2026: food, drinks, the bar, the barn, events and our team.</li>
+      <li><b>Wine bottle photos</b>: Arundel product shots from 2022 (Dropbox).</li>
+      <li><b>2012 and 2014 barn photos</b>: from the current website (used only in "Our Story").</li>
+    </ul>
+    <div class="note"><strong>Draft note:</strong> Instagram photos are sized for phones, so a few look soft on big screens. For the live site, use the original files or new photos (the barn from the road, a band playing, the patio in summer). {ph("confirm none of these photos were taken by customers or other photographers")}</div>
+  </div>
+</section>
+"""
+
+PAGES = [
+    ("index.html", "Arundel Cellars & Brewing Co. | Winery & Brewery in North East, PA",
+     "Winery, brewery and cidery in a restored barn in North East, PA. Food, live music Fridays and Sundays, wine club and mug club.", home),
+    ("drinks.html", "Our Wines | Arundel Cellars & Brewing Co.", "Our sweet and dry wines, and where to buy them.", drinks),
+    ("beer-cider.html", "Beer & Cider On Tap | Arundel Cellars & Brewing Co.", "What's on tap now: our craft beers and hard ciders, updated by the brew crew.", beercider),
+    ("menu.html", "Food Menu | Arundel Cellars & Brewing Co.", "Shareables, sandwiches, wraps, flatbreads and weekday lunch specials.", menu),
+    ("events.html", "Events & Live Music | Arundel Cellars & Brewing Co.", "Live music every Friday 6-9pm and Sunday 1-4pm, Saturday events, and festivals.", events),
+    ("wine-club.html", "Wine Club | Arundel Cellars & Brewing Co.", "Join the Arundel Wine Club: Sweet or Dry, 4 bottles 4 times a year, member perks.", wineclub),
+    ("mug-club.html", "Mug Club | Arundel Cellars & Brewing Co.", "Mug Club: $85 a year for your own 20 oz mug, free Wednesday fills and more.", mugclub),
+    ("visit.html", "Visit Us: Hours & Directions | Arundel Cellars & Brewing Co.", "Hours, map, directions and FAQs for Arundel Cellars in North East, PA.", visit),
+    ("about.html", "Our Story | Arundel Cellars & Brewing Co.", "The story of the Arundel barn, our families, and Lake Erie Wine Country.", about),
+    ("contact.html", "Contact & Private Events | Arundel Cellars & Brewing Co.", "Contact us, book a private event, or apply for a job.", contact),
+    ("privacy.html", "Privacy & Text Terms | Arundel Cellars & Brewing Co.", "Text message terms and privacy.", privacy),
+    ("credits.html", "Photo Credits | Arundel Cellars & Brewing Co.", "Stock photo credits for the draft site.", credits),
+]
+
+if __name__ == "__main__":
+    for fname, title, desc, body in PAGES:
+        (OUT / fname).write_text(page(fname, title, desc, body), encoding="utf-8")
+        print("wrote", fname)
