@@ -15,14 +15,25 @@ EXTRA = {  # own graphics outside picks: slot -> file
     "MENU-SPECIALS-ART": Path.home() / "Claude/Projects/Remington Automation/sk-channel/attachments-2026-12-15/ARUNDEL-WINTER-SPECIALS-MENU-2026-12-17.jpg",
 }
 BLOCKED = {
-    "EVENTS-SUNDAY", "EVENTS-FRIDAY",   # identifiable performers, permission pending (HOME-CARD-MUSIC OK by Adam 12/21)
     "MENU-NACHOS",     # photo is chicken nachos; menu item is pulled pork
     "MENU-FLATBREAD",  # photo is a pizza panini in a box, not a flatbread
     "MENU-PLATTER",    # photo is a veggie and cheese tray, not the meat and cheese platter
 }
 
+# Fractional crops (left, top, right, bottom) for portrait photos going into landscape slots.
+CROPS = {
+    "EVENTS-SUNDAY": (0, 0.10, 1, 0.536),    # duo, faces and guitars' necks
+    "EVENTS-FRIDAY": (0, 0.30, 1, 0.73),     # stage with drum kit and guitar
+    "EVENTS-BLOSSOM": (0, 0.05, 1, 0.62),    # grape blossoms against the sky
+    "JOBS-TEAM": (0, 0.0, 1, 0.80),
+    "MUG-SHIRT": (0, 0.22, 1, 0.82),
+}
+
 def save(src, slot):
     im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+    if slot in CROPS:
+        l, t, r, b = CROPS[slot]
+        im = im.crop((round(l * im.width), round(t * im.height), round(r * im.width), round(b * im.height)))
     if im.width > 1600:
         im = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
     out = REPO / "img/site" / (slot.lower() + ".jpg")

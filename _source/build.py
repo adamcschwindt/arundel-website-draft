@@ -90,10 +90,11 @@ def page(fname, title, desc, body):
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.className+=" js"</script>
 <link rel="stylesheet" href="assets/style.css?v={VER}">
 </head>
-<body>
+<body{" class=\"has-hero\"" if "class=\"hero2" in body else ""}>
 <div class="draft-bar">DRAFT for board review – not the live website. Yellow boxes = items to check. Gray boxes = photos still to come.</div>
 
 <div class="age-gate" id="age-gate" hidden role="dialog" aria-modal="true" aria-labelledby="age-title">
@@ -107,10 +108,12 @@ def page(fname, title, desc, body):
 </div>
 
 <header class="site-header">
+  <div class="header-inner">
   <div class="wrap header-row">
-    <a class="brand" href="index.html"><img src="img/logo.png" alt="Arundel Cellars &amp; Brewing Co." width="673" height="261"></a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="nav" id="nav">{nav}<a class="btn gold" href="{SHOP}" target="_blank" rel="noopener">Buy Wine</a></nav>
+    <a class="brand" href="index.html" aria-label="Arundel Cellars &amp; Brewing Co. home"><img class="logo-dark" src="img/logo.png" alt="Arundel Cellars &amp; Brewing Co." width="673" height="261"><img class="logo-light" src="img/logo-light.png" alt="" aria-hidden="true" width="673" height="261"></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    <nav class="nav" id="nav" aria-label="Main">{nav}<a class="btn gold" href="{SHOP}" target="_blank" rel="noopener">Buy Wine</a></nav>
+  </div>
   </div>
 </header>
 
@@ -175,7 +178,6 @@ def page(fname, title, desc, body):
 # and the id is not in BLOCKED. Otherwise a gray box shows the slot id, what the photo should
 # show, and the slot's ratio. Plan: sk-channel/HANDOFF-ARUNDEL-WEBSITE (section 5).
 BLOCKED = {
-    "EVENTS-SUNDAY", "EVENTS-FRIDAY",  # identifiable performers, permission pending (HOME-CARD-MUSIC OK by Adam 12/21)
     "MENU-NACHOS", "MENU-FLATBREAD", "MENU-PLATTER",       # the photos we have show a different dish than the menu item
 }
 RATIO_CLASS = {"16:9": "r169", "4:3": "r43", "3:2": "r32", "1:1": "r11", "4:5": "r45", "3:4": "r34"}
@@ -250,7 +252,38 @@ ALT = {
     "ABOUT-VINEYARD": "A cluster of dark grapes on the vine",
     "ABOUT-2012": "The barn in 2012, before the remodel",
     "ABOUT-2014": "The barn after the remodel in 2014",
+    "HOME-INSIDE": "Inside the barn: stone wall, dark wood posts, bar and tables under the wooden beams (empty room)",
+    "PRIV-SPACE-1": "Inside the barn: stone wall, dark wood posts, bar and tables under the wooden beams (empty room)",
+    "PRIV-SPACE-2": "The lawn beside the vineyard with picnic tables and red umbrellas on a sunny day",
+    "PRIV-HERO": "The red Arundel barn at dusk in winter, lit up with warm lights along the covered patio",
+    "PRIV-PARTY": "Two hands toasting with Arundel wine glasses of rosé outdoors",
+    "ABOUT-PARTNERS": "A group of eight people posing together in front of the stone wall at the barn's opening",
+    "ABOUT-BREWER": "Stainless steel brewing equipment: pipes, valves and a tank hatch",
+    "BEER-HERO": "A flight of four Arundel glasses (two wine, two beer) on the bar under red pendant lights and wooden beams",
+    "WINE-HERO": "Rows of grapevines in autumn under a pale sky",
+    "EVENTS-HERO": "A crowd dancing and sitting at a summer evening event under the covered pavilions and tent in the vineyard",
+    "EVENTS-SUNDAY": "Two musicians with guitars standing on the lawn in front of the red barn and vines",
+    "EVENTS-FRIDAY": "The stage in front of the stone wall with a drum kit, guitar and teal stage lights",
+    "EVENTS-BLOSSOM": "Grapevine blossoms in bloom against a blue sky with clouds",
+    "MENU-HERO": "Antipasto salad, a Cuban roast pork sandwich in a red checkered basket, caramel cheesecake and a pink drink on a patio table",
+    "MUG-HERO": "Three Arundel ceramic mugs in a row on a ledge under the covered patio",
+    "MUG-GLASS": "An Arundel pint glass filled with an orange drink, with fresh strawberries around it",
+    "MUG-SHIRT": "A red Arundel Cellars & Brewing Co. t-shirt with a hop logo, folded on top of other shirts",
+    "MUG-MEMBERS": "Two people holding up a red drink and a golden beer in plastic cups at the vineyard",
+    "JOBS-TEAM": "Six team members in Arundel hoodies and shirts smiling together at a tasting event table",
+    "SHOP-GIFTCARD": "A red and a black Arundel gift card with a bottle, a wine glass and a pinecone on faux snow",
+    "SHOP-ITEM-1": "Two Arundel trucker hats with leather logo patches, one black and one tan, on a wooden log",
+    "SHOP-ITEM-2": "A red and a blue Arundel hoodie hanging on a wooden wall, 'Unlock the Experience' on the sleeve",
+    "SHOP-ITEM-3": "Two Arundel Cellars & Brewing Co. t-shirts with round logos, one light blue and one tan",
+    "HOME-IG-1": "An Arundel pint of dark beer on a white pumpkin with fall mums and cornstalks",
+    "HOME-IG-2": "Two Arundel glasses of blueberry and strawberry cider on a picnic table, red barn behind",
+    "HOME-IG-3": "An Arundel glass of kiwi hard cider with sliced kiwi in front of the pavilion",
+    "HOME-IG-4": "Two Arundel snapback hats on a wooden table with the vineyard behind",
+    "HOME-IG-5": "An Arundel glass of cider with orange slices and cranberries",
+    "HOME-IG-6": "A bottle of Blossom white wine and a glass of wine with a plate of small bites on the bar",
 }
+# Photographer credit shown on credits.html for slots that use an outside photographer's photo (hired by Arundel, permission OK per Adam 12/21).
+CREDIT_KLECK = {"HOME-INSIDE", "PRIV-SPACE-1", "ABOUT-PARTNERS"}
 SLOT_USED = {}  # id -> "photo" or "placeholder" (filled while pages render)
 
 def _file_for(sid):
@@ -679,7 +712,7 @@ def next_events(n=3):
         wd = d.strftime("%a")
         who = r.get("performer") or r.get("title") or ""
         out.append(f'<div class="ev"><div class="ev-date"><b>{wd}</b>{d.month}/{d.day}</div>'
-                   f'<div><b>{esc(who)}</b><br><span class="cat-note">{esc(_time(r))}</span></div></div>')
+                   f'<div><a class="stretch" href="events.html"><b>{esc(who)}</b></a><br><span class="cat-note">{esc(_time(r))}</span></div></div>')
     return "".join(out) or '<p class="cat-note">New dates soon.</p>'
 
 # ---------------------------------------------------------------- HOME
@@ -906,8 +939,8 @@ beercider = f"""
   <div class="wrap split">
     <div>
       <p class="eyebrow">Hard Cider</p>
-      <h2>Cider from a cider mill</h2>
-      <p>Our barn was a cider mill for three generations. Today we make hard cider again. Our ciders are gluten free.</p>
+      <h2>Same apples, new kick</h2>
+      <p>For many years our barn was a cider mill, pressing sweet apple cider for the neighborhood. We kept the apples and added a little kick. Our hard ciders are gluten free.</p>
       <p>Fan favorite: <b>Caramel Apple</b> hard cider (seasonal). See what's pouring now in the tap list above.</p>
       <p><a class="btn outline" href="{UNTAPPD}" target="_blank" rel="noopener">Arundel on Untappd</a></p>
     </div>
@@ -1109,7 +1142,7 @@ about = f"""
       <p class="eyebrow">Our building</p>
       <h2>Why "Arundel"?</h2>
       <p>Our barn was built in the late 1800s and was a cider mill for many years.</p>
-      <p>In 1921, Frank Shultz bought the barn, the apple orchards and the vineyards. He had just come home from World War I. In England he had seen a beautiful castle called <b>Arundel</b>. He painted it on the side of his barn, with his business name, Shultz Farm. The cider mill ran for three generations.</p>
+      <p>In 1921, Frank Shultz bought the barn, the apple orchards and the vineyards. He had just come home from World War I. In England he had seen a beautiful castle called <b>Arundel</b>. He painted it on the side of his barn, with his business name, Shultz Farm. The cider mill pressed sweet apple cider for the neighborhood for many years.</p>
       <p>In 2012 our family bought the farm. Like "Grandpa Shultz," we loved the castle. This barn was our castle too, so we named our business Arundel Cellars &amp; Brewing Co.</p>
     </div>
     <div class="grid two">
@@ -1237,6 +1270,8 @@ credits = f"""
       <li><b>Wine bottle photos</b>: Arundel product shots from 2022.</li>
       <li><b>2012 and 2014 barn photos</b>: from the current website (used only in "Our Story").</li>
       <li><b>Winter Specials card</b>: Arundel menu art.</li>
+      <li><b>Matt Kleck / LEWC photos</b> (photographer hired by Arundel, used with permission): the inside-the-barn photo (home page and private events) and the group photo on Our Story.</li>
+      <li><b>Arundel's own archive</b>: the vineyard rows photo on the wine page.</li>
     </ul>
     <div class="note"><strong>Draft note:</strong> Gray boxes are photos we still need or are still checking. Social photos are sized for phones, so a few look soft on big screens; the live site should use new, larger shots. {ph("confirm none of these photos were taken by customers or other photographers")}</div>
   </div>

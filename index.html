@@ -8,10 +8,11 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=09f4712f10">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.className+=" js"</script>
+<link rel="stylesheet" href="assets/style.css?v=c7f0a1fc7a">
 </head>
-<body>
+<body class="has-hero">
 <div class="draft-bar">DRAFT for board review – not the live website. Yellow boxes = items to check. Gray boxes = photos still to come.</div>
 
 <div class="age-gate" id="age-gate" hidden role="dialog" aria-modal="true" aria-labelledby="age-title">
@@ -25,10 +26,12 @@
 </div>
 
 <header class="site-header">
+  <div class="header-inner">
   <div class="wrap header-row">
-    <a class="brand" href="index.html"><img src="img/logo.png" alt="Arundel Cellars &amp; Brewing Co." width="673" height="261"></a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="nav" id="nav"><a href="index.html" aria-current="page">Home</a><a href="visit.html">Visit</a><a href="menu.html">Food Menu</a><a href="beer-cider.html">Beer &amp; Cider</a><a href="wine.html">Wine</a><a href="events.html">Events &amp; Music</a><a href="mug-club.html">Mug Club</a><a href="private-events.html">Private Events</a><a href="about.html">About</a><a href="shop.html">Shop</a><a class="btn gold" href="https://vinoshipper.com/shop/arundel_cellars_brewing_co" target="_blank" rel="noopener">Buy Wine</a></nav>
+    <a class="brand" href="index.html" aria-label="Arundel Cellars &amp; Brewing Co. home"><img class="logo-dark" src="img/logo.png" alt="Arundel Cellars &amp; Brewing Co." width="673" height="261"><img class="logo-light" src="img/logo-light.png" alt="" aria-hidden="true" width="673" height="261"></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="index.html" aria-current="page">Home</a><a href="visit.html">Visit</a><a href="menu.html">Food Menu</a><a href="beer-cider.html">Beer &amp; Cider</a><a href="wine.html">Wine</a><a href="events.html">Events &amp; Music</a><a href="mug-club.html">Mug Club</a><a href="private-events.html">Private Events</a><a href="about.html">About</a><a href="shop.html">Shop</a><a class="btn gold" href="https://vinoshipper.com/shop/arundel_cellars_brewing_co" target="_blank" rel="noopener">Buy Wine</a></nav>
+  </div>
   </div>
 </header>
 
@@ -70,7 +73,7 @@
 <section class="section alt">
   <div class="wrap">
     <div class="center"><p class="eyebrow">Coming up</p><h2>Next on the calendar</h2></div>
-    <div class="grid three" style="margin-top:20px"><div class="ev"><div class="ev-date"><b>Sun</b>12/27</div><div><b>Shawn Phelps</b><br><span class="cat-note">1pm–4pm</span></div></div><div class="ev"><div class="ev-date"><b>Sun</b>1/3</div><div><b>Mike &amp; Marie</b><br><span class="cat-note">1pm–4pm</span></div></div><div class="ev"><div class="ev-date"><b>Fri</b>1/8</div><div><b>Abigail Elwell</b><br><span class="cat-note">6pm–9pm</span></div></div></div>
+    <div class="grid three" style="margin-top:20px"><div class="ev"><div class="ev-date"><b>Sun</b>12/27</div><div><a class="stretch" href="events.html"><b>Shawn Phelps</b></a><br><span class="cat-note">1pm–4pm</span></div></div><div class="ev"><div class="ev-date"><b>Sun</b>1/3</div><div><a class="stretch" href="events.html"><b>Mike &amp; Marie</b></a><br><span class="cat-note">1pm–4pm</span></div></div><div class="ev"><div class="ev-date"><b>Fri</b>1/8</div><div><a class="stretch" href="events.html"><b>Abigail Elwell</b></a><br><span class="cat-note">6pm–9pm</span></div></div></div>
     <p class="center" style="margin-top:18px"><a class="btn outline" href="events.html">All events</a></p>
   </div>
 </section>
@@ -90,7 +93,7 @@
 <section class="section alt">
   <div class="wrap">
     <div class="center"><p class="eyebrow">The barn</p><h2>Our 1800s cider barn</h2></div>
-    <div class="grid three" style="margin-top:20px"><div class="slot empty r32 " data-slot="HOME-INSIDE" role="img" aria-label="Photo to come: Wide inside shot of the barn, busy afternoon, beams visible"><div><b>HOME-INSIDE</b><span>Wide inside shot of the barn, busy afternoon, beams visible</span></div><i>3:2 · 1800x1200</i></div><figure class="slot r32 " data-slot="ABOUT-2012"><img src="img/old-arundel-2012.jpg" alt="The barn in 2012, before the remodel" loading="lazy"></figure><figure class="slot r32 " data-slot="ABOUT-2014"><img src="img/arundel-2014.jpg" alt="The barn after the remodel in 2014" loading="lazy"></figure></div>
+    <div class="grid three" style="margin-top:20px"><figure class="slot r32 " data-slot="HOME-INSIDE"><img src="img/site/home-inside.jpg" alt="Inside the barn: stone wall, dark wood posts, bar and tables under the wooden beams (empty room)" loading="lazy"></figure><figure class="slot r32 " data-slot="ABOUT-2012"><img src="img/old-arundel-2012.jpg" alt="The barn in 2012, before the remodel" loading="lazy"></figure><figure class="slot r32 " data-slot="ABOUT-2014"><img src="img/arundel-2014.jpg" alt="The barn after the remodel in 2014" loading="lazy"></figure></div>
     <p class="center" style="margin-top:14px"><a class="more" href="about.html">Our story</a></p>
   </div>
 </section>
@@ -98,7 +101,7 @@
 <section class="section">
   <div class="wrap">
     <div class="center"><h2>On Instagram</h2><p class="lead"><a href="https://www.instagram.com/arundelcellarsbrewing/" target="_blank" rel="noopener">@arundelcellarsbrewing</a></p></div>
-    <div class="grid six" style="margin-top:16px"><div class="slot empty r11 " data-slot="HOME-IG-1" role="img" aria-label="Photo to come: Latest Instagram post (fills itself from Instagram later)"><div><b>HOME-IG-1</b><span>Latest Instagram post (fills itself from Instagram later)</span></div><i>1:1 · 600x600</i></div><div class="slot empty r11 " data-slot="HOME-IG-2" role="img" aria-label="Photo to come: Latest Instagram post (fills itself from Instagram later)"><div><b>HOME-IG-2</b><span>Latest Instagram post (fills itself from Instagram later)</span></div><i>1:1 · 600x600</i></div><div class="slot empty r11 " data-slot="HOME-IG-3" role="img" aria-label="Photo to come: Latest Instagram post (fills itself from Instagram later)"><div><b>HOME-IG-3</b><span>Latest Instagram post (fills itself from Instagram later)</span></div><i>1:1 · 600x600</i></div><div class="slot empty r11 " data-slot="HOME-IG-4" role="img" aria-label="Photo to come: Latest Instagram post (fills itself from Instagram later)"><div><b>HOME-IG-4</b><span>Latest Instagram post (fills itself from Instagram later)</span></div><i>1:1 · 600x600</i></div><div class="slot empty r11 " data-slot="HOME-IG-5" role="img" aria-label="Photo to come: Latest Instagram post (fills itself from Instagram later)"><div><b>HOME-IG-5</b><span>Latest Instagram post (fills itself from Instagram later)</span></div><i>1:1 · 600x600</i></div><div class="slot empty r11 " data-slot="HOME-IG-6" role="img" aria-label="Photo to come: Latest Instagram post (fills itself from Instagram later)"><div><b>HOME-IG-6</b><span>Latest Instagram post (fills itself from Instagram later)</span></div><i>1:1 · 600x600</i></div></div>
+    <div class="grid six" style="margin-top:16px"><figure class="slot r11 " data-slot="HOME-IG-1"><img src="img/site/home-ig-1.jpg" alt="An Arundel pint of dark beer on a white pumpkin with fall mums and cornstalks" loading="lazy"></figure><figure class="slot r11 " data-slot="HOME-IG-2"><img src="img/site/home-ig-2.jpg" alt="Two Arundel glasses of blueberry and strawberry cider on a picnic table, red barn behind" loading="lazy"></figure><figure class="slot r11 " data-slot="HOME-IG-3"><img src="img/site/home-ig-3.jpg" alt="An Arundel glass of kiwi hard cider with sliced kiwi in front of the pavilion" loading="lazy"></figure><figure class="slot r11 " data-slot="HOME-IG-4"><img src="img/site/home-ig-4.jpg" alt="Two Arundel snapback hats on a wooden table with the vineyard behind" loading="lazy"></figure><figure class="slot r11 " data-slot="HOME-IG-5"><img src="img/site/home-ig-5.jpg" alt="An Arundel glass of cider with orange slices and cranberries" loading="lazy"></figure><figure class="slot r11 " data-slot="HOME-IG-6"><img src="img/site/home-ig-6.jpg" alt="A bottle of Blossom white wine and a glass of wine with a plate of small bites on the bar" loading="lazy"></figure></div>
   </div>
 </section>
 
@@ -166,6 +169,6 @@ var el=document.getElementById('today-hours');if(el)el.textContent=h[new Date().
     </div>
   </div>
 </footer>
-<script src="assets/site.js?v=09f4712f10"></script>
+<script src="assets/site.js?v=c7f0a1fc7a"></script>
 </body>
 </html>
