@@ -302,7 +302,10 @@ def _file_for(sid):
     if sid in REAL_FILE and (OUT / REAL_FILE[sid]).exists():
         return REAL_FILE[sid]
     f = f"img/site/{sid.lower()}.jpg"
-    return f if (OUT / f).exists() else None
+    if not (OUT / f).exists():
+        return None
+    import hashlib
+    return f + "?v=" + hashlib.md5((OUT / f).read_bytes()).hexdigest()[:8]
 
 def slot(sid, ratio=None, what=None, size=None, cls="", pos=None, hero=False):
     """One photo place. Real photo if we have one, else a gray box with the slot id and what it should show."""
