@@ -224,7 +224,10 @@ SLOTS = {
     "ABOUT-2012": ("3:2", "as live", "The old barn in 2012"),
     "ABOUT-2014": ("3:2", "as live", "The barn after the remodel, 2014"),
     "ABOUT-PARTNERS": ("3:2", "1800x1200", "The partners together in the barn"),
-    "ABOUT-BREWER": ("4:5", "1080x1350", "Brewer at the kettle or tanks"),
+    "ABOUT-BREWER": ("4:5", "1080x1350", "Grape harvest or press day"),
+    "MADE-WINE": ("4:5", "1080x1350", "Wine being made or bottled"),
+    "MADE-BEER": ("4:5", "1080x1350", "Beer being made: brewhouse, kegs, tanks"),
+    "MADE-CIDER": ("4:5", "1080x1350", "Apples going to the press"),
     "ABOUT-VINEYARD": ("3:2", "1800x1200", "Grapes on the vine, close, harvest time"),
     "SHOP-GIFTCARD": ("3:2", "as live", "Gift card art"),
     "SHOP-ITEM-1": ("1:1", "1080x1080", "A merch item on a plain background (from Shopify)"),
@@ -262,7 +265,10 @@ ALT = {
     "PRIV-HERO": "The red Arundel barn at dusk in winter, lit up with warm lights along the covered patio",
     "PRIV-PARTY": "Two hands toasting with Arundel wine glasses of rosé outdoors",
     "ABOUT-PARTNERS": "A group of eight people posing together in front of the stone wall at the barn's opening",
-    "ABOUT-BREWER": "Stainless steel brewing equipment: pipes, valves and a tank hatch",
+    "ABOUT-BREWER": "Bins of freshly picked grapes at harvest, ready for the press",
+    "MADE-WINE": "Rose-colored wine flowing through a clear pipe on the bottling line",
+    "MADE-BEER": "A pressure gauge on a steel keg during carbonation testing",
+    "MADE-CIDER": "Apples tumbling from a crate on the way to the press",
     "BEER-HERO": "A flight of four Arundel glasses (two wine, two beer) on the bar under red pendant lights and wooden beams",
     "WINE-HERO": "Rows of grapevines in autumn under a pale sky",
     "EVENTS-HERO": "A crowd dancing and sitting at a summer evening event under the covered pavilions and tent in the vineyard",
@@ -1170,7 +1176,7 @@ about = f"""
       <p class="eyebrow">Our people</p>
       <h2>Four families, one dream team</h2>
       <p>Arundel is run by four families with a long history in wine and grape growing. Together we have over 100 years of experience.</p>
-      <p>Our goal is simple: make great wine and beer, keep the room warm and welcoming, and make every guest feel at home.</p>
+      <p>Our goal is simple: make great wine, beer and cider, keep the room warm and welcoming, and make every guest feel at home.</p>
     </div>
   </div>
 </section>
@@ -1180,8 +1186,17 @@ about = f"""
     {slot("ABOUT-BREWER")}
     <div>
       <p class="eyebrow">How it's made</p>
-      <h2>Brewed and made here</h2>
-      <p>Our beer and cider are made here at the barn. {ph("two or three lines from the brewer")}</p>
+      <h2>Wine, beer and cider, all made here</h2>
+      <p>Everything we pour starts right here. Our grapes are picked and pressed each fall for our wines. Our beer is brewed in our own brewhouse, and our hard ciders start with local apples.</p>
+      <p>From vine to glass, grain to pint, and orchard to cider, it is all made at the barn. {ph("a line or two from the winemaker and brewer")}</p>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:2rem">
+    <div class="grid three">
+      <figure class="made">{slot("MADE-WINE")}<figcaption><b>Wine</b> Fresh wine on its way to our bottling line.</figcaption></figure>
+      <figure class="made">{slot("MADE-BEER")}<figcaption><b>Beer</b> Keg day: checking every batch before it goes on tap.</figcaption></figure>
+      <figure class="made">{slot("MADE-CIDER")}<figcaption><b>Cider</b> Apples on their way to the press.</figcaption></figure>
+    </div>
     </div>
   </div>
 </section>
@@ -1284,7 +1299,7 @@ credits = f"""
 
 PAGES = [
     ("index.html", "Arundel Cellars & Brewing Co. | Winery & Brewery in North East, PA",
-     "Winery, brewery and cidery in a restored barn in North East, PA. Food, live music Fridays and Sundays, and Mug Club.", home),
+     "Winery, brewery and cidery in a restored barn in North East, PA. Food, live music and Mug Club.", home),
     ("visit.html", "Visit Us: Hours & Directions | Arundel Cellars & Brewing Co.", "Hours, map, directions and FAQs for Arundel Cellars in North East, PA.", visit),
     ("menu.html", "Food Menu | Arundel Cellars & Brewing Co.", "Shareables, sandwiches, wraps, flatbreads and weekday lunch specials.", menu),
     ("beer-cider.html", "Beer & Cider On Tap | Arundel Cellars & Brewing Co.", "What's on tap now: our craft beers and hard ciders, updated by the brew crew.", beercider),
