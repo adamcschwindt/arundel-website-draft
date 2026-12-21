@@ -112,3 +112,82 @@
     gate.querySelector('.no').style.display = 'block';
   });
 })();
+
+// ---- Wine page: "Find Arundel wine near me" store finder
+(function () {
+  var root = document.getElementById('finder');
+  if (!root) return;
+  var stores = [];
+  try { stores = JSON.parse(root.getAttribute('data-stores') || '[]'); } catch (e) {}
+  var go = document.getElementById('finder-go'), msg = document.getElementById('finder-msg');
+  var q = document.getElementById('finder-q'), list = document.getElementById('finder-list');
+  var more = document.getElementById('finder-more');
+  var here = null, showAll = false, NEAR = 10;
+
+  function town(a) { var p = a.split(','); return p.length > 1 ? p[p.length - 2].trim() : a; }
+  stores.forEach(function (s) { s.t = town(s.a); s.k = (s.n + ' ' + s.a).toLowerCase(); });
+
+  function miles(a, b, c, d) {
+    var R = 3958.8, r = Math.PI / 180, dLa = (c - a) * r, dLn = (d - b) * r;
+    var h = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(a * r) * Math.cos(c * r) * Math.sin(dLn / 2) * Math.sin(dLn / 2);
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function row(s) {
+    var d = (here && s.d != null) ? '<span class="fd">' + (s.d < 10 ? s.d.toFixed(1) : Math.round(s.d)) + ' mi</span>' : '';
+    var url = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(s.n + ', ' + s.a);
+    return '<div class="finder-row"><div class="fi"><h4>' + esc(s.n) + '</h4><p class="fa">' + esc(s.a) + '</p></div>' + d +
+      '<a class="fl" href="' + url + '" target="_blank" rel="noopener" aria-label="Directions to ' + esc(s.n) + '">Directions</a></div>';
+  }
+  function say(t, err) { msg.textContent = t || ''; msg.className = 'finder-msg' + (err ? ' err' : ''); }
+
+  function render() {
+    var term = q.value.trim().toLowerCase(), rows = stores.slice(), html = '';
+    if (term) rows = rows.filter(function (s) { return s.k.indexOf(term) > -1; });
+    if (!rows.length) { list.innerHTML = '<p class="finder-empty">No stores match that. Try a nearby town, or clear the box.</p>'; more.hidden = true; return; }
+    if (here && !term) {
+      rows.sort(function (a, b) { return (a.d == null) - (b.d == null) || a.d - b.d; });
+      var shown = showAll ? rows : rows.slice(0, NEAR);
+      html = shown.map(row).join('');
+      more.hidden = rows.length <= NEAR;
+      more.textContent = showAll ? 'Show nearest 10' : 'Show all ' + rows.length + ' stores';
+    } else if (here) {
+      rows.sort(function (a, b) { return (a.d == null) - (b.d == null) || a.d - b.d; });
+      html = rows.map(row).join(''); more.hidden = true;
+    } else {
+      var by = {}; rows.forEach(function (s) { (by[s.t] = by[s.t] || []).push(s); });
+      Object.keys(by).sort().forEach(function (t) {
+        html += '<h3 class="finder-town">' + esc(t) + '</h3>' + by[t].map(row).join('');
+      });
+      more.hidden = true;
+    }
+    list.innerHTML = html;
+  }
+
+  function located(lat, lng) {
+    here = { lat: lat, lng: lng };
+    stores.forEach(function (s) { s.d = (s.la == null || s.ln == null) ? null : miles(lat, lng, s.la, s.ln); });
+    showAll = false;
+    var near = stores.filter(function (s) { return s.d != null; }).sort(function (a, b) { return a.d - b.d; })[0];
+    say(near ? 'Closest to you: ' + near.n + ', about ' + (near.d < 10 ? near.d.toFixed(1) : Math.round(near.d)) + ' miles away.' : 'Here are our stores.');
+    render();
+    list.scrollIntoView({ behavior: window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+  }
+
+  go.addEventListener('click', function () {
+    if (!('geolocation' in navigator)) { say('Your browser cannot share its location. Search by town or ZIP below instead.', true); return; }
+    go.disabled = true; say('Finding you...');
+    navigator.geolocation.getCurrentPosition(function (p) {
+      go.disabled = false; located(p.coords.latitude, p.coords.longitude);
+    }, function (err) {
+      go.disabled = false; here = null; stores.forEach(function (s) { s.d = null; });
+      if (err && err.code === 1) say('No problem. Location is off, so search by town or ZIP below, or browse the full list.', true);
+      else if (err && err.code === 3) say('That took too long. Try again, or search by town or ZIP below.', true);
+      else say('We could not find your location. Search by town or ZIP below instead.', true);
+      render();
+    }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
+  });
+  more.addEventListener('click', function () { showAll = !showAll; render(); });
+  q.addEventListener('input', render);
+  render();
+})();

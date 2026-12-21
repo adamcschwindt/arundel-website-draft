@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="theme-color" content="#6e1f2f">
-<link rel="stylesheet" href="assets/style.css?v=207dd6e595">
+<link rel="stylesheet" href="assets/style.css?v=64b4946763">
 </head>
 <body class="has-hero">
 <div class="draft-bar">DRAFT for board review – not the live website. Yellow boxes = items to check. Gray boxes = photos still to come.</div>
@@ -69,8 +69,24 @@
 
 <section class="section alt" id="where-to-buy">
   <div class="wrap">
-    <div class="center"><p class="eyebrow">Near you</p><h2>Where to find our wine</h2><p class="lead">Arundel wines are sold at the places on this map.</p></div>
-    <iframe class="map" style="margin-top:20px" src="https://www.google.com/maps/d/embed?mid=19cXMk7wOWzvuuWMHft8YhgZCR14LlaA&ehbc=2E312F" loading="lazy" title="Stores that sell Arundel wine"></iframe>
+    <div class="center"><p class="eyebrow">Near you</p><h2>Find Arundel wine near me</h2><p class="lead">Tap the button and we will list the closest stores that carry our wine. Your location stays in your browser. We never see it or save it.</p></div>
+    <div class="finder" id="finder" data-stores="[{&quot;n&quot;:&quot;Country Fair Bradford&quot;,&quot;a&quot;:&quot;8 W Washington St, Bradford, PA 16701&quot;,&quot;la&quot;:41.957305,&quot;ln&quot;:-78.651931},{&quot;n&quot;:&quot;Country Fair E 12th St&quot;,&quot;a&quot;:&quot;347 E 12th St, Erie, PA 16503&quot;,&quot;la&quot;:42.126126,&quot;ln&quot;:-80.073978},{&quot;n&quot;:&quot;Country Fair E Lake&quot;,&quot;a&quot;:&quot;5211 E Lake Rd, Erie, PA 16511&quot;,&quot;la&quot;:42.170362,&quot;ln&quot;:-79.998372},{&quot;n&quot;:&quot;Country Fair East&quot;,&quot;a&quot;:&quot;810 East Ave, Erie, PA 16503&quot;,&quot;la&quot;:42.135381,&quot;ln&quot;:-80.061599},{&quot;n&quot;:&quot;Country Fair Girard&quot;,&quot;a&quot;:&quot;308 Main St, Girard, PA 16417&quot;,&quot;la&quot;:41.998715,&quot;ln&quot;:-80.321051},{&quot;n&quot;:&quot;Country Fair Greenville&quot;,&quot;a&quot;:&quot;14 Hadley Rd, Greenville, PA 16125&quot;,&quot;la&quot;:41.411263,&quot;ln&quot;:-80.365555},{&quot;n&quot;:&quot;Country Fair Grove City&quot;,&quot;a&quot;:&quot;228 W Main St, Grove City, PA 16127&quot;,&quot;la&quot;:41.158121,&quot;ln&quot;:-80.089172},{&quot;n&quot;:&quot;Country Fair Harborcreek&quot;,&quot;a&quot;:&quot;4816 Buffalo Rd, Erie, PA 16510&quot;,&quot;la&quot;:42.150841,&quot;ln&quot;:-79.993832},{&quot;n&quot;:&quot;Country Fair Kane&quot;,&quot;a&quot;:&quot;325 Biddle St, Kane, PA 16735&quot;,&quot;la&quot;:41.659661,&quot;ln&quot;:-78.803896},{&quot;n&quot;:&quot;Country Fair Mckean&quot;,&quot;a&quot;:&quot;9030 Main St, Mckean, PA 16426&quot;,&quot;la&quot;:41.995904,&quot;ln&quot;:-80.14341},{&quot;n&quot;:&quot;Country Fair Meadville&quot;,&quot;a&quot;:&quot;18163 Conneaut Lake Rd, Meadville, PA 16335&quot;,&quot;la&quot;:null,&quot;ln&quot;:null},{&quot;n&quot;:&quot;Country Fair Meadville 2&quot;,&quot;a&quot;:&quot;333 North St, Meadville, PA 16335&quot;,&quot;la&quot;:41.640649,&quot;ln&quot;:-80.148947},{&quot;n&quot;:&quot;Country Fair Oil City&quot;,&quot;a&quot;:&quot;1 Spring St, Oil City, PA 16301&quot;,&quot;la&quot;:41.434295,&quot;ln&quot;:-79.70652},{&quot;n&quot;:&quot;Country Fair Old Perry&quot;,&quot;a&quot;:&quot;7650 Old Perry Highway, Erie, PA 16509&quot;,&quot;la&quot;:42.071074,&quot;ln&quot;:-80.041631},{&quot;n&quot;:&quot;Country Fair Peach&quot;,&quot;a&quot;:&quot;8080 Peach St, Erie, PA 16509&quot;,&quot;la&quot;:42.047653,&quot;ln&quot;:-80.079468},{&quot;n&quot;:&quot;Country Fair Peninsula&quot;,&quot;a&quot;:&quot;2301 Peninsula Dr, Erie, PA 16506&quot;,&quot;la&quot;:42.090687,&quot;ln&quot;:-80.139443},{&quot;n&quot;:&quot;Country Fair Pine&quot;,&quot;a&quot;:&quot;4526 Pine Ave, Erie, PA 16504&quot;,&quot;la&quot;:42.106773,&quot;ln&quot;:-80.036015},{&quot;n&quot;:&quot;Country Fair Sassafras&quot;,&quot;a&quot;:&quot;1810 Sassafras St, Erie, PA 16502&quot;,&quot;la&quot;:42.116963,&quot;ln&quot;:-80.081641},{&quot;n&quot;:&quot;Country Fair Shippenville&quot;,&quot;a&quot;:&quot;10315 Rt 312, Shippenville, PA 16254&quot;,&quot;la&quot;:null,&quot;ln&quot;:null},{&quot;n&quot;:&quot;Country Fair Union City&quot;,&quot;a&quot;:&quot;76 N Main St, Union City, PA 16438&quot;,&quot;la&quot;:41.894949,&quot;ln&quot;:-79.848637},{&quot;n&quot;:&quot;Country Fair W 12th&quot;,&quot;a&quot;:&quot;4646 W 12th St, Erie, PA 16505&quot;,&quot;la&quot;:42.081245,&quot;ln&quot;:-80.186381},{&quot;n&quot;:&quot;Country Fair W 26th&quot;,&quot;a&quot;:&quot;1564 W 26th St, Erie, PA 16508&quot;,&quot;la&quot;:42.099422,&quot;ln&quot;:-80.107632},{&quot;n&quot;:&quot;Country Fair W 8th&quot;,&quot;a&quot;:&quot;1449 W 8th St, Erie, PA 16505&quot;,&quot;la&quot;:42.115991,&quot;ln&quot;:-80.114946},{&quot;n&quot;:&quot;Country Fair Warren&quot;,&quot;a&quot;:&quot;413 Pennsylvania Ave E, Warren, PA 16365&quot;,&quot;la&quot;:41.842049,&quot;ln&quot;:-79.136486},{&quot;n&quot;:&quot;Country Fair Wattsburg&quot;,&quot;a&quot;:&quot;5838 Wattsburg Rd, Erie, PA 16509&quot;,&quot;la&quot;:42.095976,&quot;ln&quot;:-80.009372},{&quot;n&quot;:&quot;Country Fair Wesleyville&quot;,&quot;a&quot;:&quot;2905 Buffalo Rd, Erie, PA 16510&quot;,&quot;la&quot;:42.139196,&quot;ln&quot;:-80.017459},{&quot;n&quot;:&quot;Country Fair Youngsville&quot;,&quot;a&quot;:&quot;27740 Route 6 W, Youngsville, PA 16371&quot;,&quot;la&quot;:41.848277,&quot;ln&quot;:-79.328221},{&quot;n&quot;:&quot;Country Fair Zimmerly&quot;,&quot;a&quot;:&quot;2500 Zimmerly Rd, Erie, PA 16506&quot;,&quot;la&quot;:42.065507,&quot;ln&quot;:-80.113725},{&quot;n&quot;:&quot;Giant Eagle Harborcreek&quot;,&quot;a&quot;:&quot;4265 Buffalo Rd, Erie, PA 16510&quot;,&quot;la&quot;:42.144896,&quot;ln&quot;:-80.005404},{&quot;n&quot;:&quot;Giant Eagle Meadville&quot;,&quot;a&quot;:&quot;18511 Smock Highway, Meadville, PA 16335&quot;,&quot;la&quot;:41.620204,&quot;ln&quot;:-80.167455},{&quot;n&quot;:&quot;Giant Eagle Seven Fields&quot;,&quot;a&quot;:&quot;206 Seven Fields Blvd, Seven Fields, PA 16046&quot;,&quot;la&quot;:40.689212,&quot;ln&quot;:-80.057419},{&quot;n&quot;:&quot;Giant Eagle Supermarket&quot;,&quot;a&quot;:&quot;2067 Interchange Rd, Erie, PA 16509&quot;,&quot;la&quot;:42.064631,&quot;ln&quot;:-80.101433},{&quot;n&quot;:&quot;Giant Eagle Yorktown&quot;,&quot;a&quot;:&quot;2501 W 12th St, Erie, PA 16505&quot;,&quot;la&quot;:42.103227,&quot;ln&quot;:-80.136032},{&quot;n&quot;:&quot;Gordon&#x27;s Butcher &amp; Market&quot;,&quot;a&quot;:&quot;4815 Peach St, Erie, PA 16509&quot;,&quot;la&quot;:42.083434,&quot;ln&quot;:-80.088939},{&quot;n&quot;:&quot;Tops Friendly Markets&quot;,&quot;a&quot;:&quot;712 W 38th St, Erie, PA 16508&quot;,&quot;la&quot;:42.096168,&quot;ln&quot;:-80.083177},{&quot;n&quot;:&quot;Tops Friendly Markets Warren&quot;,&quot;a&quot;:&quot;74 Market St, Warren, PA 16365&quot;,&quot;la&quot;:41.842831,&quot;ln&quot;:-79.144682},{&quot;n&quot;:&quot;Wegmans Peach&quot;,&quot;a&quot;:&quot;6143 Peach St, Erie, PA 16509&quot;,&quot;la&quot;:42.059296,&quot;ln&quot;:-80.092353},{&quot;n&quot;:&quot;Wegmans West&quot;,&quot;a&quot;:&quot;2028 West Ridge Rd, Erie, PA 16509&quot;,&quot;la&quot;:null,&quot;ln&quot;:null}]">
+      <div class="finder-top center">
+        <button type="button" class="btn gold finder-go" id="finder-go">Use my location</button>
+        <p class="finder-msg" id="finder-msg" role="status" aria-live="polite"></p>
+      </div>
+      <div class="finder-search">
+        <label for="finder-q">Or search by town or ZIP</label>
+        <input type="search" id="finder-q" placeholder="Erie, Meadville, 16509 ..." autocomplete="off">
+      </div>
+      <div id="finder-list" class="finder-list" aria-live="polite"></div>
+      <p class="center" style="margin-top:16px"><button type="button" class="btn outline" id="finder-more" hidden>Show all stores</button></p>
+      <noscript><p class="center">Turn on JavaScript to use the store finder, or see the map below.</p></noscript>
+    </div>
+    <details class="finder-map">
+      <summary>See them all on a map</summary>
+      <iframe class="map" src="https://www.google.com/maps/d/embed?mid=19cXMk7wOWzvuuWMHft8YhgZCR14LlaA&ehbc=2E312F" loading="lazy" title="Stores that sell Arundel wine"></iframe>
+    </details>
   </div>
 </section>
 
@@ -121,6 +137,6 @@
     </div>
   </div>
 </footer>
-<script src="assets/site.js?v=207dd6e595"></script>
+<script src="assets/site.js?v=64b4946763"></script>
 </body>
 </html>

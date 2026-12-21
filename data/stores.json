@@ -1,0 +1,230 @@
+[
+ {
+  "name": "Country Fair Bradford",
+  "address": "8 W Washington St, Bradford, PA 16701",
+  "lat": 41.957305,
+  "lng": -78.651931
+ },
+ {
+  "name": "Country Fair E 12th St",
+  "address": "347 E 12th St, Erie, PA 16503",
+  "lat": 42.126126,
+  "lng": -80.073978
+ },
+ {
+  "name": "Country Fair E Lake",
+  "address": "5211 E Lake Rd, Erie, PA 16511",
+  "lat": 42.170362,
+  "lng": -79.998372
+ },
+ {
+  "name": "Country Fair East",
+  "address": "810 East Ave, Erie, PA 16503",
+  "lat": 42.135381,
+  "lng": -80.061599
+ },
+ {
+  "name": "Country Fair Girard",
+  "address": "308 Main St, Girard, PA 16417",
+  "lat": 41.998715,
+  "lng": -80.321051
+ },
+ {
+  "name": "Country Fair Greenville",
+  "address": "14 Hadley Rd, Greenville, PA 16125",
+  "lat": 41.411263,
+  "lng": -80.365555
+ },
+ {
+  "name": "Country Fair Grove City",
+  "address": "228 W Main St, Grove City, PA 16127",
+  "lat": 41.158121,
+  "lng": -80.089172
+ },
+ {
+  "name": "Country Fair Harborcreek",
+  "address": "4816 Buffalo Rd, Erie, PA 16510",
+  "lat": 42.150841,
+  "lng": -79.993832
+ },
+ {
+  "name": "Country Fair Kane",
+  "address": "325 Biddle St, Kane, PA 16735",
+  "lat": 41.659661,
+  "lng": -78.803896
+ },
+ {
+  "name": "Country Fair Mckean",
+  "address": "9030 Main St, Mckean, PA 16426",
+  "lat": 41.995904,
+  "lng": -80.14341
+ },
+ {
+  "name": "Country Fair Meadville",
+  "address": "18163 Conneaut Lake Rd, Meadville, PA 16335",
+  "lat": null,
+  "lng": null
+ },
+ {
+  "name": "Country Fair Meadville 2",
+  "address": "333 North St, Meadville, PA 16335",
+  "lat": 41.640649,
+  "lng": -80.148947
+ },
+ {
+  "name": "Country Fair Oil City",
+  "address": "1 Spring St, Oil City, PA 16301",
+  "lat": 41.434295,
+  "lng": -79.70652
+ },
+ {
+  "name": "Country Fair Old Perry",
+  "address": "7650 Old Perry Highway, Erie, PA 16509",
+  "lat": 42.071074,
+  "lng": -80.041631
+ },
+ {
+  "name": "Country Fair Peach",
+  "address": "8080 Peach St, Erie, PA 16509",
+  "lat": 42.047653,
+  "lng": -80.079468
+ },
+ {
+  "name": "Country Fair Peninsula",
+  "address": "2301 Peninsula Dr, Erie, PA 16506",
+  "lat": 42.090687,
+  "lng": -80.139443
+ },
+ {
+  "name": "Country Fair Pine",
+  "address": "4526 Pine Ave, Erie, PA 16504",
+  "lat": 42.106773,
+  "lng": -80.036015
+ },
+ {
+  "name": "Country Fair Sassafras",
+  "address": "1810 Sassafras St, Erie, PA 16502",
+  "lat": 42.116963,
+  "lng": -80.081641
+ },
+ {
+  "name": "Country Fair Shippenville",
+  "address": "10315 Rt 312, Shippenville, PA 16254",
+  "lat": null,
+  "lng": null
+ },
+ {
+  "name": "Country Fair Union City",
+  "address": "76 N Main St, Union City, PA 16438",
+  "lat": 41.894949,
+  "lng": -79.848637
+ },
+ {
+  "name": "Country Fair W 12th",
+  "address": "4646 W 12th St, Erie, PA 16505",
+  "lat": 42.081245,
+  "lng": -80.186381
+ },
+ {
+  "name": "Country Fair W 26th",
+  "address": "1564 W 26th St, Erie, PA 16508",
+  "lat": 42.099422,
+  "lng": -80.107632
+ },
+ {
+  "name": "Country Fair W 8th",
+  "address": "1449 W 8th St, Erie, PA 16505",
+  "lat": 42.115991,
+  "lng": -80.114946
+ },
+ {
+  "name": "Country Fair Warren",
+  "address": "413 Pennsylvania Ave E, Warren, PA 16365",
+  "lat": 41.842049,
+  "lng": -79.136486
+ },
+ {
+  "name": "Country Fair Wattsburg",
+  "address": "5838 Wattsburg Rd, Erie, PA 16509",
+  "lat": 42.095976,
+  "lng": -80.009372
+ },
+ {
+  "name": "Country Fair Wesleyville",
+  "address": "2905 Buffalo Rd, Erie, PA 16510",
+  "lat": 42.139196,
+  "lng": -80.017459
+ },
+ {
+  "name": "Country Fair Youngsville",
+  "address": "27740 Route 6 W, Youngsville, PA 16371",
+  "lat": 41.848277,
+  "lng": -79.328221
+ },
+ {
+  "name": "Country Fair Zimmerly",
+  "address": "2500 Zimmerly Rd, Erie, PA 16506",
+  "lat": 42.065507,
+  "lng": -80.113725
+ },
+ {
+  "name": "Giant Eagle Harborcreek",
+  "address": "4265 Buffalo Rd, Erie, PA 16510",
+  "lat": 42.144896,
+  "lng": -80.005404
+ },
+ {
+  "name": "Giant Eagle Meadville",
+  "address": "18511 Smock Highway, Meadville, PA 16335",
+  "lat": 41.620204,
+  "lng": -80.167455
+ },
+ {
+  "name": "Giant Eagle Seven Fields",
+  "address": "206 Seven Fields Blvd, Seven Fields, PA 16046",
+  "lat": 40.689212,
+  "lng": -80.057419
+ },
+ {
+  "name": "Giant Eagle Supermarket",
+  "address": "2067 Interchange Rd, Erie, PA 16509",
+  "lat": 42.064631,
+  "lng": -80.101433
+ },
+ {
+  "name": "Giant Eagle Yorktown",
+  "address": "2501 W 12th St, Erie, PA 16505",
+  "lat": 42.103227,
+  "lng": -80.136032
+ },
+ {
+  "name": "Gordon's Butcher & Market",
+  "address": "4815 Peach St, Erie, PA 16509",
+  "lat": 42.083434,
+  "lng": -80.088939
+ },
+ {
+  "name": "Tops Friendly Markets",
+  "address": "712 W 38th St, Erie, PA 16508",
+  "lat": 42.096168,
+  "lng": -80.083177
+ },
+ {
+  "name": "Tops Friendly Markets Warren",
+  "address": "74 Market St, Warren, PA 16365",
+  "lat": 41.842831,
+  "lng": -79.144682
+ },
+ {
+  "name": "Wegmans Peach",
+  "address": "6143 Peach St, Erie, PA 16509",
+  "lat": 42.059296,
+  "lng": -80.092353
+ },
+ {
+  "name": "Wegmans West",
+  "address": "2028 West Ridge Rd, Erie, PA 16509",
+  "lat": null,
+  "lng": null
+ }
+]

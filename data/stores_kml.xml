@@ -1,0 +1,654 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Arundel Sales Locations</name>
+    <description/>
+    <Style id="icon-1899-0288D1-normal">
+      <IconStyle>
+        <color>ffd18802</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+        <hotSpot x="32" xunits="pixels" y="64" yunits="insetPixels"/>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="icon-1899-0288D1-highlight">
+      <IconStyle>
+        <color>ffd18802</color>
+        <scale>1</scale>
+        <Icon>
+          <href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href>
+        </Icon>
+        <hotSpot x="32" xunits="pixels" y="64" yunits="insetPixels"/>
+      </IconStyle>
+      <LabelStyle>
+        <scale>1</scale>
+      </LabelStyle>
+    </Style>
+    <StyleMap id="icon-1899-0288D1">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#icon-1899-0288D1-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#icon-1899-0288D1-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Folder>
+      <name>Existing Client List - Arundel Sales Locations</name>
+      <Placemark>
+        <name>Country Fair Bradford</name>
+        <address>8 W Washington St
+Bradford, PA 16701</address>
+        <description><![CDATA[Address: 8 W Washington St<br>Bradford, PA 16701<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>8 W Washington St
+Bradford, PA 16701</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Country Fair E 12th St</name>
+        <address>347 E 12th St
+Erie, PA 16503</address>
+        <description><![CDATA[Address: 347 E 12th St<br>Erie, PA 16503<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>347 E 12th St
+Erie, PA 16503</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Country Fair E Lake</name>
+        <address>5211 E Lake Rd
+Erie, PA 16511</address>
+        <description><![CDATA[Address: 5211 E Lake Rd<br>Erie, PA 16511<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>5211 E Lake Rd
+Erie, PA 16511</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Country Fair East</name>
+        <address>810 East Ave
+Erie, PA 16503</address>
+        <description><![CDATA[Address: 810 East Ave<br>Erie, PA 16503<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>810 East Ave
+Erie, PA 16503</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Country Fair Girard</name>
+        <address>308 Main St
+Girard, PA 16417</address>
+        <description><![CDATA[Address: 308 Main St<br>Girard, PA 16417<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>308 Main St
+Girard, PA 16417</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Country Fair Greenville</name>
+        <address>14 Hadley Rd
+Greenville, PA 16125</address>
+        <description><![CDATA[Address: 14 Hadley Rd<br>Greenville, PA 16125<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>14 Hadley Rd
+Greenville, PA 16125</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Country Fair Grove City</name>
+        <address>228 W Main St
+Grove City, PA 16127</address>
+        <description><![CDATA[Address: 228 W Main St<br>Grove City, PA 16127<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>228 W Main St
+Grove City, PA 16127</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Country Fair Harborcreek</name>
+        <address>4816 Buffalo Rd
+Erie, PA 16510</address>
+        <description><![CDATA[Address: 4816 Buffalo Rd<br>Erie, PA 16510<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>4816 Buffalo Rd
+Erie, PA 16510</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Country Fair Kane</name>
+        <address>325 Biddle St
+Kane, PA 16735</address>
+        <description><![CDATA[Address: 325 Biddle St<br>Kane, PA 16735<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>325 Biddle St
+Kane, PA 16735</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Country Fair Mckean</name>
+        <address>9030 Main St
+Mckean, PA 16426</address>
+        <description><![CDATA[Address: 9030 Main St<br>Mckean, PA 16426<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>9030 Main St
+Mckean, PA 16426</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Country Fair Meadville</name>
+        <address>18163 Conneaut Lake Rd
+Meadville, PA 16335</address>
+        <description><![CDATA[Address: 18163 Conneaut Lake Rd<br>Meadville, PA 16335<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>18163 Conneaut Lake Rd
+Meadville, PA 16335</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Country Fair Meadville 2</name>
+        <address>333 North St
+Meadville, PA 16335</address>
+        <description><![CDATA[Address: 333 North St<br>Meadville, PA 16335<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>333 North St
+Meadville, PA 16335</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Country Fair Oil City</name>
+        <address>1 Spring St
+Oil City, PA 16301</address>
+        <description><![CDATA[Address: 1 Spring St<br>Oil City, PA 16301<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>1 Spring St
+Oil City, PA 16301</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Country Fair Old Perry</name>
+        <address>7650 Old Perry Highway
+Erie, PA 16509</address>
+        <description><![CDATA[Address: 7650 Old Perry Highway<br>Erie, PA 16509<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>7650 Old Perry Highway
+Erie, PA 16509</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Country Fair Peach</name>
+        <address>8080 Peach St
+Erie, PA 16509</address>
+        <description><![CDATA[Address: 8080 Peach St<br>Erie, PA 16509<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>8080 Peach St
+Erie, PA 16509</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Country Fair Peninsula</name>
+        <address>2301 Peninsula Dr
+Erie, PA 16506</address>
+        <description><![CDATA[Address: 2301 Peninsula Dr<br>Erie, PA 16506<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>2301 Peninsula Dr
+Erie, PA 16506</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Country Fair Pine</name>
+        <address>4526 Pine Ave
+Erie, PA 16504</address>
+        <description><![CDATA[Address: 4526 Pine Ave<br>Erie, PA 16504<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>4526 Pine Ave
+Erie, PA 16504</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Country Fair Sassafras</name>
+        <address>1810 Sassafras St
+Erie, PA 16502</address>
+        <description><![CDATA[Address: 1810 Sassafras St<br>Erie, PA 16502<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>1810 Sassafras St
+Erie, PA 16502</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Country Fair Shippenville</name>
+        <address>10315 Rt 312
+Shippenville, PA 16254</address>
+        <description><![CDATA[Address: 10315 Rt 312<br>Shippenville, PA 16254<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>10315 Rt 312
+Shippenville, PA 16254</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Country Fair Union City</name>
+        <address>76 N Main St
+Union City, PA 16438</address>
+        <description><![CDATA[Address: 76 N Main St<br>Union City, PA 16438<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>76 N Main St
+Union City, PA 16438</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Country Fair W 12th</name>
+        <address>4646 W 12th St
+Erie, PA 16505</address>
+        <description><![CDATA[Address: 4646 W 12th St<br>Erie, PA 16505<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>4646 W 12th St
+Erie, PA 16505</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Country Fair W 26th</name>
+        <address>1564 W 26th St
+Erie, PA 16508</address>
+        <description><![CDATA[Address: 1564 W 26th St<br>Erie, PA 16508<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>1564 W 26th St
+Erie, PA 16508</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Country Fair W 8th</name>
+        <address>1449 W 8th St
+Erie, PA 16505</address>
+        <description><![CDATA[Address: 1449 W 8th St<br>Erie, PA 16505<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>1449 W 8th St
+Erie, PA 16505</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Country Fair Warren</name>
+        <address>413 Pennsylvania Ave E
+Warren, PA 16365</address>
+        <description><![CDATA[Address: 413 Pennsylvania Ave E<br>Warren, PA 16365<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>413 Pennsylvania Ave E
+Warren, PA 16365</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Country Fair Wattsburg</name>
+        <address>5838 Wattsburg Rd
+Erie, PA 16509</address>
+        <description><![CDATA[Address: 5838 Wattsburg Rd<br>Erie, PA 16509<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>5838 Wattsburg Rd
+Erie, PA 16509</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Country Fair Wesleyville</name>
+        <address>2905 Buffalo Rd
+Erie, PA 16510</address>
+        <description><![CDATA[Address: 2905 Buffalo Rd<br>Erie, PA 16510<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>2905 Buffalo Rd
+Erie, PA 16510</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Country Fair Youngsville</name>
+        <address>27740 Route 6 W
+Youngsville, PA, 16371</address>
+        <description><![CDATA[Address: 27740 Route 6 W<br>Youngsville, PA, 16371<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>27740 Route 6 W
+Youngsville, PA, 16371</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Country Fair Zimmerly</name>
+        <address>2500 Zimmerly Rd
+Erie, PA 16506</address>
+        <description><![CDATA[Address: 2500 Zimmerly Rd<br>Erie, PA 16506<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>2500 Zimmerly Rd
+Erie, PA 16506</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Giant Eagle Harborcreek</name>
+        <address>4265 Buffalo Rd
+Erie, PA 16510</address>
+        <description><![CDATA[Address: 4265 Buffalo Rd<br>Erie, PA 16510<br>unnamed (1):  ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>4265 Buffalo Rd
+Erie, PA 16510</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value> </value>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Giant Eagle Meadville</name>
+        <address>18511 Smock Highway
+Meadville, PA 16335</address>
+        <description><![CDATA[Address: 18511 Smock Highway<br>Meadville, PA 16335<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>18511 Smock Highway
+Meadville, PA 16335</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Giant Eagle Seven Fields</name>
+        <address>206 Seven Fields Blvd
+Seven Fields, PA 16046</address>
+        <description><![CDATA[Address: 206 Seven Fields Blvd<br>Seven Fields, PA 16046<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>206 Seven Fields Blvd
+Seven Fields, PA 16046</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Giant Eagle Supermarket</name>
+        <address>2067 Interchange Rd
+Erie, PA 16509</address>
+        <description><![CDATA[Address: 2067 Interchange Rd<br>Erie, PA 16509<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>2067 Interchange Rd
+Erie, PA 16509</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Giant Eagle Yorktown</name>
+        <address>2501 W 12th St
+Erie, PA 16505</address>
+        <description><![CDATA[Address: 2501 W 12th St<br>Erie, PA 16505<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>2501 W 12th St
+Erie, PA 16505</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name><![CDATA[Gordon's Butcher & Market]]></name>
+        <address>4815 Peach St
+Erie, PA 16509</address>
+        <description><![CDATA[Address: 4815 Peach St<br>Erie, PA 16509<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>4815 Peach St
+Erie, PA 16509</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Tops Friendly Markets</name>
+        <address>712 W 38th St
+Erie, PA 16508</address>
+        <description><![CDATA[Address: 712 W 38th St<br>Erie, PA 16508<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>712 W 38th St
+Erie, PA 16508</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Tops Friendly Markets Warren</name>
+        <address>74 Market St
+Warren, PA 16365</address>
+        <description><![CDATA[Address: 74 Market St<br>Warren, PA 16365<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>74 Market St
+Warren, PA 16365</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Wegmans Peach</name>
+        <address>6143 Peach St
+Erie, PA 16509</address>
+        <description><![CDATA[Address: 6143 Peach St<br>Erie, PA 16509<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>6143 Peach St
+Erie, PA 16509</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+      <Placemark>
+        <name>Wegmans West</name>
+        <address>2028 West Ridge Rd
+Erie, PA 16509</address>
+        <description><![CDATA[Address: 2028 West Ridge Rd<br>Erie, PA 16509<br>unnamed (1): ]]></description>
+        <styleUrl>#icon-1899-0288D1</styleUrl>
+        <ExtendedData>
+          <Data name="Address">
+            <value>2028 West Ridge Rd
+Erie, PA 16509</value>
+          </Data>
+          <Data name="unnamed (1)">
+            <value/>
+          </Data>
+        </ExtendedData>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>

@@ -960,6 +960,15 @@ beercider = f"""
 """
 
 # ---------------------------------------------------------------- WINE
+def _stores_attr():
+    """Store list (data/stores.json, made by _source/stores.py) inlined for the Wine page finder."""
+    f = DATA / "stores.json"
+    rows = _json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+    slim = [{"n": r["name"], "a": r["address"], "la": r.get("lat"), "ln": r.get("lng")} for r in rows]
+    return _html.escape(_json.dumps(slim, ensure_ascii=False, separators=(",", ":")), quote=True)
+
+STORES_JSON = _stores_attr()
+
 wine = f"""
 {hero2("WINE-HERO", '<h1>Our Wines</h1><p>Made here in North East, PA.</p>', short=True)}
 
@@ -989,8 +998,24 @@ wine = f"""
 
 <section class="section alt" id="where-to-buy">
   <div class="wrap">
-    <div class="center"><p class="eyebrow">Near you</p><h2>Where to find our wine</h2><p class="lead">Arundel wines are sold at the places on this map.</p></div>
-    <iframe class="map" style="margin-top:20px" src="{RETAIL_MAP}" loading="lazy" title="Stores that sell Arundel wine"></iframe>
+    <div class="center"><p class="eyebrow">Near you</p><h2>Find Arundel wine near me</h2><p class="lead">Tap the button and we will list the closest stores that carry our wine. Your location stays in your browser. We never see it or save it.</p></div>
+    <div class="finder" id="finder" data-stores="{STORES_JSON}">
+      <div class="finder-top center">
+        <button type="button" class="btn gold finder-go" id="finder-go">Use my location</button>
+        <p class="finder-msg" id="finder-msg" role="status" aria-live="polite"></p>
+      </div>
+      <div class="finder-search">
+        <label for="finder-q">Or search by town or ZIP</label>
+        <input type="search" id="finder-q" placeholder="Erie, Meadville, 16509 ..." autocomplete="off">
+      </div>
+      <div id="finder-list" class="finder-list" aria-live="polite"></div>
+      <p class="center" style="margin-top:16px"><button type="button" class="btn outline" id="finder-more" hidden>Show all stores</button></p>
+      <noscript><p class="center">Turn on JavaScript to use the store finder, or see the map below.</p></noscript>
+    </div>
+    <details class="finder-map">
+      <summary>See them all on a map</summary>
+      <iframe class="map" src="{RETAIL_MAP}" loading="lazy" title="Stores that sell Arundel wine"></iframe>
+    </details>
   </div>
 </section>
 """
