@@ -64,9 +64,9 @@ def ph(text):
     return f'<span class="ph">[PLACEHOLDER: {text}]</span>'
 
 NAV = [
-    ("index.html", "Home"), ("visit.html", "Visit"), ("menu.html", "Food Menu"), ("beer-cider.html", "Beer &amp; Cider"),
-    ("wine.html", "Wine"), ("events.html", "Events &amp; Music"), ("mug-club.html", "Mug Club"),
-    ("private-events.html", "Private Events"), ("about.html", "About"), ("shop.html", "Shop"),
+    ("wine.html", "Wine"), ("beer-cider.html", "Beer &amp; Cider"), ("menu.html", "Food"),
+    ("events.html", "Events &amp; Music"), ("mug-club.html", "Mug Club"),
+    ("private-events.html", "Private Events"), ("visit.html", "Visit"),
 ]  # wine-club.html is built but on hold: not linked until the board approves a wine club
 
 def hours_table():
@@ -160,6 +160,7 @@ def page(fname, title, desc, body):
                     <li><a href="mug-club.html">Mug Club</a></li>
           <li><a href="shop.html">Gift Cards &amp; Merch</a></li>
           <li><a href="{NEWS}" target="_blank" rel="noopener">Get Our Newsletter</a></li>
+          <li><a href="about.html">About Us</a></li>
           <li><a href="jobs.html">Jobs</a></li>
         </ul>
       </div>
