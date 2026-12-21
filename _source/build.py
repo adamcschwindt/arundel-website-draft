@@ -108,7 +108,7 @@ def page(fname, title, desc, body):
 
 <header class="site-header">
   <div class="wrap header-row">
-    <a class="brand" href="index.html"><b>Arundel</b><span>Cellars &amp; Brewing Co.</span></a>
+    <a class="brand" href="index.html"><img src="img/logo.png" alt="Arundel Cellars &amp; Brewing Co." width="673" height="261"></a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav">{nav}<a class="btn gold" href="{SHOP}" target="_blank" rel="noopener">Buy Wine</a></nav>
   </div>
@@ -175,7 +175,7 @@ def page(fname, title, desc, body):
 # and the id is not in BLOCKED. Otherwise a gray box shows the slot id, what the photo should
 # show, and the slot's ratio. Plan: sk-channel/HANDOFF-ARUNDEL-WEBSITE (section 5).
 BLOCKED = {
-    "HOME-CARD-MUSIC", "EVENTS-SUNDAY", "EVENTS-FRIDAY",  # identifiable performers, permission pending
+    "EVENTS-SUNDAY", "EVENTS-FRIDAY",  # identifiable performers, permission pending (HOME-CARD-MUSIC OK by Adam 12/21)
     "MENU-NACHOS", "MENU-FLATBREAD", "MENU-PLATTER",       # the photos we have show a different dish than the menu item
 }
 RATIO_CLASS = {"16:9": "r169", "4:3": "r43", "3:2": "r32", "1:1": "r11", "4:5": "r45", "3:4": "r34"}
@@ -232,6 +232,8 @@ for _i in range(1, 7):
 REAL_FILE = {"ABOUT-2012": "img/old-arundel-2012.jpg", "ABOUT-2014": "img/arundel-2014.jpg"}
 # Plain description of each real photo (alt text). Only describe what is in the photo.
 ALT = {
+    "HOME-CARD-MUSIC": "Solo acoustic singer with guitar on the stage in front of the stone wall",
+    "HOME-MUGCLUB": "Large glass mug of beer outdoors with the red barn behind",
     "HOME-HERO": "The red Arundel barn and covered patio seen from the gravel parking lot on a sunny day",
     "HOME-CARD-FOOD": "Chicken nachos and a bowl of fruit on a patio table, with a glass of red wine and a pink drink",
     "HOME-CARD-BEER": "A flight of four beers and ciders in Arundel glasses, from dark to light",
@@ -683,8 +685,8 @@ def next_events(n=3):
 # ---------------------------------------------------------------- HOME
 home = f"""
 {hero2("HOME-HERO", f'''<p class="eyebrow" style="color:#f5d9a4">North East, PA · Lake Erie Wine Country</p>
-    <h1>Wine, beer and cider in a restored 1800s barn</h1>
-    <p>On Lake Erie's wine trail. Stay for food and live music every Friday night and Sunday afternoon.</p>
+    <h1>Unlock the Experience</h1>
+    <p>Wine, beer and cider made right here. Good food, live music and good times with friends.</p>
     <div class="btn-row">
       <a class="btn gold" href="menu.html">See the Menu</a>
       <a class="btn ghost" href="events.html">Who's Playing</a>
@@ -694,7 +696,7 @@ home = f"""
 <section class="quick">
   <div class="wrap">
     <div><b>Open today</b><span id="today-hours">See hours below</span> · <a href="visit.html">All hours</a></div>
-    <div><b>Live music</b>Fridays 6–9pm · Sundays 1–4pm · <a href="events.html">Who's playing</a></div>
+    <div><b>Live music</b>Local bands on stage · <a href="events.html">Who's playing</a></div>
     <div><b>{SPECIALS_LABEL}</b>Our seasonal menu · <a href="menu.html#specials">See the specials</a></div>
   </div>
 </section>
@@ -710,7 +712,7 @@ home = f"""
       <div class="card">{slot("HOME-CARD-FOOD")}<div class="body"><h3>Food</h3><p>Flatbreads, paninis, wraps, nachos and shareable platters.</p><a class="more" href="menu.html">The menu</a></div></div>
       <div class="card">{slot("HOME-CARD-BEER")}<div class="body"><h3>Beer &amp; Cider</h3><p>12 taps that change with the seasons.</p><a class="more" href="beer-cider.html">On tap now</a></div></div>
       <div class="card">{slot("HOME-CARD-WINE")}<div class="body"><h3>Wine</h3><p>Sweet and dry wines made from Lake Erie grapes.</p><a class="more" href="wine.html">Our wines</a></div></div>
-      <div class="card">{slot("HOME-CARD-MUSIC")}<div class="body"><h3>Live music</h3><p>Fridays 6–9pm and Sundays 1–4pm. Local bands.</p><a class="more" href="events.html">The schedule</a></div></div>
+      <div class="card">{slot("HOME-CARD-MUSIC")}<div class="body"><h3>Live music</h3><p>Local bands on stage. See who's playing next.</p><a class="more" href="events.html">The schedule</a></div></div>
     </div>
   </div>
 </section>
@@ -785,7 +787,7 @@ visit = f"""
     <div>
       <h2>Hours</h2>
       {hours_table()}
-      <p style="margin-top:14px;color:var(--muted)">Lunch specials Mon–Fri, 11am–3pm. Live music Fridays 6–9pm and Sundays 1–4pm.</p>
+      <p style="margin-top:14px;color:var(--muted)">Lunch specials Mon–Fri, 11am–3pm. See the <a href="events.html">events page</a> for live music.</p>
       <h3 style="margin-top:22px">Holiday closures</h3>
       <p style="color:var(--muted)">{closures()}</p>
     </div>

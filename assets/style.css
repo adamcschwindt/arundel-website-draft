@@ -36,6 +36,8 @@ p{margin:0 0 1em}
 .site-header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .header-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
 .brand{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);line-height:1.1}
+.brand img{height:50px;width:auto;display:block}
+@media (max-width:520px){.brand img{height:38px}}
 .brand b{font-family:var(--serif);font-size:1.25rem;color:var(--wine)}
 .brand span{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .nav-toggle{background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit;font-size:.95rem;color:var(--ink);cursor:pointer}
@@ -240,7 +242,7 @@ figure.then figcaption{padding:8px 10px;font-size:.88rem;color:var(--muted)}
 .grid.six .slot.empty b{font-size:.65rem}
 
 /* Photo banner (hero) */
-.hero2{position:relative;color:#fff;aspect-ratio:16/9;min-height:360px;max-height:80vh;display:flex;align-items:flex-end;background:#2a2422;overflow:hidden}
+.hero2{position:relative;color:#fff;width:100%;height:min(56.25vw,80vh);min-height:360px;display:flex;align-items:flex-end;background:#2a2422;overflow:hidden}
 .hero2.short{aspect-ratio:auto;min-height:340px;height:42vw;max-height:520px}
 .hero-media{position:absolute;inset:0}
 .hero-media .slot{height:100%;border-radius:0}

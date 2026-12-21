@@ -15,7 +15,7 @@ EXTRA = {  # own graphics outside picks: slot -> file
     "MENU-SPECIALS-ART": Path.home() / "Claude/Projects/Remington Automation/sk-channel/attachments-2026-12-15/ARUNDEL-WINTER-SPECIALS-MENU-2026-12-17.jpg",
 }
 BLOCKED = {
-    "HOME-CARD-MUSIC", "EVENTS-SUNDAY", "EVENTS-FRIDAY",   # identifiable performers, permission pending
+    "EVENTS-SUNDAY", "EVENTS-FRIDAY",   # identifiable performers, permission pending (HOME-CARD-MUSIC OK by Adam 12/21)
     "MENU-NACHOS",     # photo is chicken nachos; menu item is pulled pork
     "MENU-FLATBREAD",  # photo is a pizza panini in a box, not a flatbread
     "MENU-PLATTER",    # photo is a veggie and cheese tray, not the meat and cheese platter
