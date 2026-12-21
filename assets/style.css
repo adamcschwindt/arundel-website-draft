@@ -363,3 +363,5 @@ html.leaving body{opacity:0;transition:opacity .18s ease}
 }
 
 .made{margin:0}.made figcaption{margin-top:.6rem;font-size:.95rem;color:var(--muted,#555)}.made figcaption b{display:block;font-family:var(--serif);font-size:1.15rem;color:var(--ink,#222)}
+
+.btn.outline.light{color:#fff!important;border-color:#fff}.btn.outline.light:hover{background:rgba(255,255,255,.15)}

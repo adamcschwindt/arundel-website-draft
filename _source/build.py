@@ -776,8 +776,8 @@ home = f"""
     {slot("HOME-MUGCLUB")}
     <div>
       <p class="eyebrow">Mug Club 2027</p>
-      <h2>Your own mug, a free fill every Wednesday</h2>
-      <p>$85 a year. A 20 oz mug, a free fill every Wednesday, an extra 4 oz on every 16 oz pour, and a members' party.</p>
+      <h2>A free pour every Wednesday</h2>
+      <p>$85 a year. A free 20 oz beer, cider or glass of wine every Wednesday, your own collectible glass, a members-only T-shirt and members-only nights.</p>
       <a class="btn gold" href="mug-club.html">Join the Mug Club</a>
     </div>
   </div>
@@ -1073,30 +1073,27 @@ events = f"""
 </section>
 """
 
-# ---------------------------------------------------------------- MUG CLUB (fixed text; copy of live 12/16 page to be pasted in)
+# ---------------------------------------------------------------- MUG CLUB (text copied from the live 2027 page, arundelcellars.com/mug-club.html, 12/21)
+MUG_JOIN = "https://www.toasttab.com/subscription/c8f68c9d-6e40-4c84-a94e-f884eb993e47"
+def _perk(ico, h, t):
+    return f'<div class="perk"><div class="icon">{ICON[ico]}</div><h3>{h}</h3><p>{t}</p></div>'
 mugclub = f"""
-{hero2("MUG-HERO", '<h1>Mug Club</h1><p>$85 a year. Your own mug, free fills, and members-only perks.</p><div class="btn-row"><a class="btn gold" href="#join">How to Join</a></div>', short=True)}
+{hero2("MUG-HERO", f'<p class="eyebrow" style="color:#fff">Join the</p><h1>Mug Club 2027</h1><p>A free 20 oz beer, cider or glass of wine every Wednesday, your own collectible glass, and members-only nights. Sign up from your phone in two minutes.</p><div class="btn-row"><a class="btn gold" href="{MUG_JOIN}" target="_blank" rel="noopener">Join now · $85 a year</a><a class="btn outline light" href="#perks">See the perks</a></div>', short=True)}
 
-<section class="section">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">{ph("2027")} Mug Club · $85 a year</p>
-      <h2>What you get</h2>
-      <ul class="ticks">
-        <li>Your own <b>20 oz mug</b></li>
-        <li><b>One free fill every Wednesday</b> (11am – 8pm)</li>
-        <li><b>Extra 4 oz free:</b> order any 16 oz draft and we pour it in your 20 oz mug</li>
-        <li><b>Half-price appetizer</b> on the first Wednesday of each month</li>
-        <li><b>Mug Club party</b> once a year, for members and their guests</li>
-        <li>Arundel Mug Club T-shirt {ph("confirm T-shirt is still included")}</li>
-        <li>Keep your mug at the end of the year {ph("confirm")}</li>
-      </ul>
-      <p><b>Prefer wine?</b> Get the same perks with a 6 oz pour of wine instead.</p>
+<section class="section" id="perks">
+  <div class="wrap">
+    <div class="center"><p class="eyebrow">$85 a year</p><h2>What members get</h2></div>
+    <div class="grid three" style="margin-top:24px">
+      {_perk("mug", "Free pour every Wednesday", "A 20 oz beer, a 20 oz cider or a glass of wine, on us, every Wednesday all year.")}
+      {_perk("gift", "Welcome drink on us", "Sign up and your first drink is free: any beer, wine or cider you like, poured in your new glass.")}
+      {_perk("star", "Collectible Mug Club glass", "Your own Arundel Mug Club glass. We keep it at the bar for you all year, and it's yours to take home at the end of the year.")}
+      {_perk("tag", "Members-only T-shirt", "A Mug Club exclusive Arundel T-shirt.")}
+      {_perk("mug", "20 oz for the price of 16", "Any day you visit, your beer or cider comes in the bigger pour.")}
+      {_perk("ticket", "Half-price appetizers", "The first Wednesday of every month.")}
+      {_perk("party", "Two Member Appreciation Nights", "Wednesday parties just for members: June 2027 and January 2028.")}
+      {_perk("flight", "Bring a friend", "Four guest tasting flights a year, on us. Just tell your bartender; we keep count.")}
     </div>
-    <div class="grid two">{slot("MUG-GLASS")}{slot("MUG-SHIRT")}</div>
-  </div>
-  <div class="wrap" style="margin-top:24px">
-    <div class="note"><strong>Draft note:</strong> This is the older draft text. Replace it with the live Mug Club 2027 page (12/16) before launch. Wine Club members get a Mug Club discount {ph("how much?")}.</div>
+    <div class="grid two" style="margin-top:28px">{slot("MUG-GLASS")}{slot("MUG-SHIRT")}</div>
   </div>
 </section>
 
@@ -1105,18 +1102,41 @@ mugclub = f"""
     {slot("MUG-MEMBERS")}
     <div>
       <p class="eyebrow">Wednesdays</p>
-      <h2>Mug Club night</h2>
-      <p>Members get a free fill every Wednesday, 11am – 8pm.</p>
+      <h2>Wednesday is Mug Club night!</h2>
+      <p>Bring a friend. Beer, cider or wine, your Wednesday pour is on us.</p>
     </div>
   </div>
 </section>
 
-<section class="section" id="join">
+<section class="section">
+  <div class="wrap">
+    <div class="center"><h2>How it works</h2></div>
+    <div class="grid three steps" style="margin-top:20px">
+      <div class="step"><h3>Join online</h3><p>Tap Join and pay by card on our secure Toast sign-up page. Use your cell number.</p></div>
+      <div class="step"><h3>Come see us</h3><p>Next visit, give the bartender your phone number. You'll show as a Mug Club member. Your T-shirt is waiting, your first drink is on us, and your glass stays on our Mug Club shelf, ready for every visit.</p></div>
+      <div class="step"><h3>Come in Wednesdays</h3><p>Give your phone number at the bar and your free pour is ready. Cheers!</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="join">
   <div class="wrap center">
-    <h2>How to join</h2>
-    <p class="lead">Stop in at the bar or call us to sign up. {ph("add the Toast join link and QR from the live page")}</p>
-    <div class="btn-row"><a class="btn" href="{PHONE_LINK}">Call {PHONE}</a><a class="btn outline" href="visit.html">Hours &amp; Directions</a></div>
-    <div class="note" style="max-width:640px;margin:20px auto 0"><b>Questions?</b> {ph("FAQ from the live Mug Club page")}</div>
+    <p class="eyebrow">Join the 2027 Mug Club</p>
+    <h2>$85</h2>
+    <p class="lead">Membership runs March 1, 2027 – February 29, 2028. One payment for the year.</p>
+    <div class="btn-row" style="justify-content:center"><a class="btn gold" href="{MUG_JOIN}" target="_blank" rel="noopener">Join now – pay online</a></div>
+    <div class="note" style="max-width:640px;margin:20px auto 0"><b>2026 members: thank you!</b> Your membership now runs through February 28, 2027 – two extra months on us. Renew here any time before March 1.</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap" style="max-width:760px">
+    <div class="center"><h2>Questions</h2></div>
+    <details><summary>Can I get wine or cider instead of beer?</summary><p>Yes. Your Wednesday pour can be a 20 oz beer, a 20 oz cider or a glass of wine.</p></details>
+    <details><summary>How does the bartender know I'm a member?</summary><p>Give your phone number at the bar. Your Mug Club tag shows on your guest profile at the register.</p></details>
+    <details><summary>When do I renew?</summary><p>Once a year, by March 1, with one payment. It does not renew on its own.</p></details>
+    <details><summary>Can I give it as a gift?</summary><p>Yes. Call us at <a href="{PHONE_LINK}">{PHONE}</a> or stop by the bar. We sign up the person you are gifting it to with their name, phone and email, and you pay. Their T-shirt, glass and welcome drink wait for them at the bar.</p></details>
+    <details><summary>Questions?</summary><p>Call <a href="{PHONE_LINK}">{PHONE}</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></details>
   </div>
 </section>
 """
@@ -1333,7 +1353,7 @@ PAGES = [
     ("beer-cider.html", "Beer & Cider On Tap | Arundel Cellars & Brewing Co.", "What's on tap now: our craft beers and hard ciders, updated by the brew crew.", beercider),
     ("wine.html", "Our Wines | Arundel Cellars & Brewing Co.", "Our sweet and dry wines, and where to buy them.", wine),
     ("events.html", "Events & Live Music | Arundel Cellars & Brewing Co.", "Live music every Friday 6-9pm and Sunday 1-4pm, Saturday events, and festivals.", events),
-    ("mug-club.html", "Mug Club | Arundel Cellars & Brewing Co.", "Mug Club: $85 a year for your own 20 oz mug, free Wednesday fills and more.", mugclub),
+    ("mug-club.html", "Mug Club | Arundel Cellars & Brewing Co.", "Mug Club 2027: $85 a year. A free 20 oz beer, cider or glass of wine every Wednesday, your own collectible glass, a T-shirt and members-only nights.", mugclub),
     ("private-events.html", "Private Events & Groups | Arundel Cellars & Brewing Co.", "Host a party at Arundel, or get in touch with us.", private),
     ("about.html", "Our Story | Arundel Cellars & Brewing Co.", "The story of the Arundel barn, our families, and Lake Erie Wine Country.", about),
     ("shop.html", "Shop: Gift Cards, Merch & Wine | Arundel Cellars & Brewing Co.", "Gift cards, merch and wine shipped to your door.", shop),
