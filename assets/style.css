@@ -365,3 +365,33 @@ html.leaving body{opacity:0;transition:opacity .18s ease}
 .made{margin:0}.made figcaption{margin-top:.6rem;font-size:.95rem;color:var(--muted,#555)}.made figcaption b{display:block;font-family:var(--serif);font-size:1.15rem;color:var(--ink,#222)}
 
 .btn.outline.light{color:#fff!important;border-color:#fff}.btn.outline.light:hover{background:rgba(255,255,255,.15)}
+
+/* ---- Wine page: Shop our wines (cards + Vinoshipper Injector theme) ---- */
+.wine-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px;margin-top:32px}
+.wine-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 22px rgba(74,20,32,.07);transition:transform .2s,box-shadow .2s}
+.wine-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(74,20,32,.14)}
+.wc-img{background:linear-gradient(180deg,#fbf7f0,#f1e8da);height:260px;display:flex;align-items:center;justify-content:center;padding:16px}
+.wc-img img{max-height:100%;width:auto;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(42,20,26,.18))}
+.wc-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.wc-meta{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dark);font-weight:600;margin:0 0 .35em}
+.wine-card h3{font-size:1.4rem;color:var(--wine);margin-bottom:.35em}
+.wc-desc{color:var(--ink);font-size:.97rem;margin-bottom:.6em}
+.wc-more{font-size:.92rem;color:var(--muted);margin-bottom:.8em}
+.wc-more summary{cursor:pointer;color:var(--wine);font-weight:600;margin-bottom:.4em}
+.wc-more p{margin:0 0 .6em}
+.wc-buy{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.wc-price{font-family:var(--serif);font-size:1.6rem;font-weight:600;color:var(--wine-dark)}
+.wc-out{margin:0;color:var(--muted);font-size:.9rem}
+.wine-card.sold .wc-img img{opacity:.55;filter:grayscale(.6)}
+.wine-card .vs-add-to-cart{--vs-atc-margin-bottom:0;--vs-atc-select-margin-bottom:0;--vs-atc-button-background-color:var(--wine);--vs-atc-button-border-color:var(--wine);--vs-atc-button-hover-background-color:var(--wine-dark);--vs-atc-button-hover-border-color:var(--wine-dark);--vs-atc-button-active-background-color:var(--wine-dark);--vs-atc-button-active-border-color:var(--wine-dark);--vs-atc-button-border-radius:999px;--vs-atc-button-padding-y:.55rem;--vs-atc-button-padding-x:1.2rem;--vs-atc-button-font-family:var(--sans);--vs-atc-button-font-weight:600;--vs-atc-button-box-shadow:none;--vs-atc-select-border-radius:999px;--vs-atc-select-border-color:var(--line);--vs-atc-select-font-weight:500;--vs-atc-horizontal-select-margin-right:8px}
+.vs-cart{--vs-cart-font-family:var(--sans);--vs-cart-link-color:var(--wine);--vs-cart-link-hover-color:var(--wine-dark);--vs-cart-button-background-color:var(--wine);--vs-cart-button-color:#fff}
+.shop-fail{background:var(--note-bg);border:1px dashed var(--note-line);border-radius:6px;padding:12px 16px;text-align:center;margin-top:20px}
+.shop-fallback{margin-top:20px;color:var(--muted);font-size:.95rem}
+.vs-cart{--vs-cart-actions-background-color:var(--wine);--vs-cart-actions-border-color:var(--wine);--vs-cart-actions-border-radius:999px;--vs-cart-actions-checkout-hover-background-color:var(--wine-dark);--vs-cart-actions-checkout-active-background-color:var(--wine-dark);--vs-cart-actions-checkout-hover-border-color:var(--wine-dark);--vs-cart-actions-checkout-hover-outline:0;--vs-cart-actions-checkout-hover-box-shadow:none;--vs-cart-actions-checkout-active-box-shadow:none;--vs-cart-actions-checkout-active-outline:0}
+.wine-card details.wc-more{border:0;background:none;padding:0;margin:0 0 .8em;box-shadow:none}
+.wine-card details.wc-more summary{padding:0;margin:0 0 .4em;background:none;display:block;list-style:none}
+.wine-card details.wc-more summary::-webkit-details-marker{display:none}
+.wine-card details.wc-more summary::after{content:"+";float:none;margin-left:.4em}
+.wine-card details.wc-more[open] summary::after{content:"\2013";float:none;margin-left:.4em}
+.wc-price{flex:1 1 100%}
+.wc-buy .vs-add-to-cart{flex:1 1 100%}

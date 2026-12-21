@@ -972,8 +972,68 @@ def _stores_attr():
 
 STORES_JSON = _stores_attr()
 
+
+def wine_shop():
+    """'Shop our wines' cards from data/vino_products.json (Vinoshipper's public product feed). Add to cart + cart come from the Vinoshipper Injector; checkout is on Vinoshipper."""
+    f = DATA / "vino_products.json"
+    if not f.exists():
+        return ""
+    d = _json.loads(f.read_text(encoding="utf-8"))
+    prods = sorted(d["products"], key=lambda p: (not p["in_stock"],))  # stable: in stock first
+    cards = []
+    for p in prods:
+        paras = [x.strip() for x in p["desc"].split("\n") if x.strip()]
+        thin = len(p["desc"]) < 150
+        first = _html.escape(paras[0]) if paras else ""
+        more = "".join(f"<p>{_html.escape(x)}</p>" for x in paras[1:])
+        tags = [t for t in (p.get("type") if p.get("type") not in (None, "None") else None, p.get("varietal") if p.get("varietal") not in (None, "None", p.get("type")) else None) if t]
+        meta = " &middot; ".join(_html.escape(x) for x in tags + ([f'{p["abv"]:g}% ABV'] if p.get("abv") else []) + ([p["size"]] if p.get("size") else []))
+        price = f'${p["price"]:,.2f}'.replace(".00", "")
+        if p["in_stock"]:
+            units = "Packs" if p["pack"] else "Bottles"
+            buy = f'<div class="vs-add-to-cart vs-horizontal" data-vs-product-id="{p["id"]}" data-vs-product-units="{units}"></div>'
+        else:
+            buy = '<p class="wc-out">Sold out online. Ask us at the bar.</p>'
+        details = ('<details class="wc-more"><summary>More about this wine</summary>' + more + '</details>') if more else ''
+        cards.append(f"""<article class="wine-card{'' if p["in_stock"] else ' sold'}">
+  <div class="wc-img"><img src="{_html.escape(p["img"])}" alt="{_html.escape(p["name"])} bottle" loading="lazy"></div>
+  <div class="wc-body">
+    <p class="wc-meta">{meta}</p>
+    <h3>{_html.escape(p["name"])}</h3>
+    <p class="wc-desc">{first}</p>
+    {details}
+    {ph("nicer description to write") if thin else ""}
+    <div class="wc-buy"><span class="wc-price">{price}</span>{buy}</div>
+  </div>
+</article>""")
+    return f"""
+<section class="section" id="shop-wines">
+  <div class="wrap">
+    <div class="center"><p class="eyebrow">Order online</p><h2>Shop Our Wines</h2>
+    <p class="lead">Pick your bottles and add them to your cart right here. You only go to Vinoshipper, our secure online shop, when you check out. Free shipping on 12 bottles or more.</p></div>
+    <div class="wine-grid" id="wine-grid">{"".join(cards)}</div>
+    <p class="shop-fail" id="shop-fail" hidden>Our online cart did not load. You can still <a href="{SHOP}" target="_blank" rel="noopener">shop all our wines on Vinoshipper</a>.</p>
+    <p class="center shop-fallback">Prefer to browse there? <a href="{SHOP}" target="_blank" rel="noopener">See the full shop on Vinoshipper</a>. We ship to many states; Vinoshipper checks yours at checkout.</p>
+    <div class="note" style="margin-top:16px"><strong>Draft note:</strong> Names, prices, photos and descriptions are Vinoshipper's own, pulled {d["pulled"]} (data/vino_products.json). Yellow boxes mark thin descriptions to rewrite. Add to cart needs the Vinoshipper Injector to be allowed on this web address in the Vinoshipper account (Account, Integration - Injector).</div>
+  </div>
+</section>
+<script>
+window.document.addEventListener('vinoshipper:loaded', function () {{
+  window.Vinoshipper.init(755, {{ cartPosition: 'end', skipAnalytics: true }});
+}}, false);
+(function () {{
+  var f = document.getElementById('shop-fail');
+  function bad() {{ if (f) f.hidden = false; }}
+  var s = document.createElement('script');
+  s.src = 'https://vinoshipper.com/injector/index.js'; s.onerror = bad; document.body.appendChild(s);
+  setTimeout(function () {{ if (!window.Vinoshipper) bad(); }}, 8000);
+}})();
+</script>
+"""
+
 wine = f"""
 {hero2("WINE-HERO", '<h1>Our Wines</h1><p>Made here in North East, PA.</p>', short=True)}
+{wine_shop()}
 
 <section class="section" id="wine">
   <div class="wrap split">
