@@ -270,7 +270,7 @@ ALT = {
     "MADE-BEER": "A pressure gauge on a steel keg during carbonation testing",
     "MADE-CIDER": "Apples tumbling from a crate on the way to the press",
     "BEER-HERO": "Two pints of Arundel beer, one golden and one amber, in front of a crackling fireplace",
-    "WINE-HERO": "Rows of grapevines in autumn under a pale sky",
+    "WINE-HERO": "A row of eight Arundel wine bottles, white to red, on a stone wall in front of the red barn",
     "EVENTS-HERO": "A crowd dancing and sitting at a summer evening event under the covered pavilions and tent in the vineyard",
     "EVENTS-SUNDAY": "Two musicians with guitars standing on the lawn in front of the red barn and vines",
     "EVENTS-FRIDAY": "The stage in front of the stone wall with a drum kit, guitar and teal stage lights",
@@ -1074,7 +1074,7 @@ def wine_shop():
 <section class="section" id="shop-wines">
   <div class="wrap">
     <div class="center"><p class="eyebrow">Order online</p><h2>Shop Our Wines</h2>
-    <p class="lead">Add bottles to your cart right here. You go to Vinoshipper, our secure online shop, only to check out. Free shipping on 12 bottles or more.</p></div>
+    <p class="lead">Add bottles to your cart here. Checkout is on Vinoshipper, our secure wine shop.<br><b>Free shipping on 12 bottles or more.</b></p></div>
     <div class="wc-filters" id="wc-filters" role="group" aria-label="Filter wines by type" hidden>{chips}</div>
     <p class="wc-status" id="wc-status" role="status" aria-live="polite"></p>
     <div class="wine-grid" id="wine-grid">{"".join(cards)}</div>
@@ -1099,12 +1099,16 @@ window.document.addEventListener('vinoshipper:loaded', function () {{
 
 
 wine = f"""
-{hero2("WINE-HERO", '<h1>Our Wines</h1><p>Made here in North East, PA.</p>', short=True)}
+{hero2("WINE-HERO", '<p class="eyebrow" style="color:#f3d9a4">Grown and made in North East, PA</p><h1>Our Wines</h1><p>Sweet to dry, there is a bottle here for every taste.</p><div class="btn-row"><a class="btn gold" href="#shop-wines">Shop wines</a><a class="btn outline light" href="#where-to-buy">Find a store</a></div>', short=True)}
 
 <section class="section wine-intro" id="wine">
   <div class="wrap">
-    <p class="center">Lake Erie gives us warm falls, so our grapes get extra time to ripen, and our sandy soil helps the flavor too. We make sweet and dry wines. Try a tasting flight at the bar to find your favorite. <span class="wi-ph">{ph("wine glass and flight prices (sheet 'drinks' tab is empty)")}</span></p>
-    <p class="center" style="margin-top:12px;color:var(--muted)">At the bar only, new on the shelf: <b>Grüner Veltliner</b>. Rosé fans, try <b>Double Play Rosé</b>.</p>
+    <div class="wi-points">
+      <div><h3>Grown by Lake Erie</h3><p>Warm falls give our grapes extra time to ripen. Sandy soil adds flavor.</p></div>
+      <div><h3>Sweet to dry</h3><p>From Sweet Kiss to Merlot and Cabernet Sauvignon, find the wine you love.</p></div>
+      <div><h3>Taste it first</h3><p>Try a flight at the bar and pick your favorite. <span class="wi-ph">{ph("flight prices")}</span></p></div>
+    </div>
+    <p class="wi-bar"><span>At the bar only</span> New on the shelf: <b>Grüner Veltliner</b>. Rosé fans, try <b>Double Play Rosé</b>.</p>
   </div>
 </section>
 {wine_shop()}

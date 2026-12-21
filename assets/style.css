@@ -439,3 +439,17 @@ html.leaving body{opacity:0;transition:opacity .18s ease}
 .finder-all .finder-list{margin-top:10px}
 .finder-list:empty{display:none}
 .btn[hidden]{display:none}
+
+/* wine intro: three short points + bar-only note */
+.wine-intro{padding:40px 0 8px}
+.wi-points{display:grid;gap:18px;max-width:1000px;margin:0 auto}
+@media (min-width:760px){.wi-points{grid-template-columns:repeat(3,1fr)}}
+.wi-points>div{text-align:center;padding:6px 10px;border-top:2px solid var(--gold,#b8914b)}
+.wi-points h3{font-family:var(--serif);color:var(--wine);font-size:1.25rem;margin:12px 0 6px}
+.wi-points p{color:var(--muted);margin:0;font-size:.98rem;line-height:1.5}
+.wi-bar{max-width:760px;margin:26px auto 0;text-align:center;color:var(--muted);font-size:.98rem}
+.wi-bar span{display:inline-block;background:var(--wine);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-right:8px;vertical-align:middle}
+.hero2:has([data-slot="WINE-HERO"]) .hero-media{position:absolute;inset:0}
+.hero2:has([data-slot="WINE-HERO"]) .hero-media::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(25,10,12,.8) 0%,rgba(25,10,12,.5) 40%,rgba(25,10,12,.08) 72%)}
+.hero2:has([data-slot="WINE-HERO"]) .hero-over{background:none}
+.wine-intro .wi-bar{margin-top:34px}
