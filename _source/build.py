@@ -971,50 +971,116 @@ def _stores_attr():
     return _html.escape(_json.dumps(slim, ensure_ascii=False, separators=(",", ":")), quote=True)
 
 STORES_JSON = _stores_attr()
+STORE_COUNT = len(_json.loads((DATA / "stores.json").read_text(encoding="utf-8"))) if (DATA / "stores.json").exists() else 0
+
+
+SIZE_RE = _re.compile(r"\s*[-\u2013]?\s*(750\s?ml|1\.5\s?l)\s*$", _re.I)
+FILTERS = [("all", "All"), ("red", "Red"), ("white", "White"), ("rose-fruit", "Ros\u00e9 &amp; Fruit"), ("dessert-gift", "Dessert &amp; Gift")]
+MERGED_TWINS = []   # names merged into one card (printed by the build)
+# Owner ruling 12/21: both "Reunion" items are the same wine, a ros\u00e9. Our side only; Vinoshipper data is not changed.
+TYPE_OVERRIDE = {12242: "Ros\u00e9"}
+
+
+def _group(p):
+    t = p.get("type") or p.get("category") or ""
+    return {"Red": "red", "White": "white", "Ros\u00e9": "rose-fruit", "Fruit": "rose-fruit",
+            "Fortified Wine": "dessert-gift", "Multi-Pack": "dessert-gift"}.get(t, "dessert-gift")
+
+
+def _size_label(p):
+    z = (p.get("size") or "")
+    if z.startswith("750"): return "750 ml"
+    if z.startswith("1.5"): return "1.5 L"
+    return z.replace(" Bottle", "")
+
+
+def _price(x):
+    return f'${x:,.2f}'.replace(".00", "")
 
 
 def wine_shop():
-    """'Shop our wines' cards from data/vino_products.json (Vinoshipper's public product feed). Add to cart + cart come from the Vinoshipper Injector; checkout is on Vinoshipper."""
+    """'Shop our wines' cards from data/vino_products.json (Vinoshipper's public product feed). Add to cart + cart come from the Vinoshipper Injector; checkout is on Vinoshipper.
+    Size twins (same name once the size suffix is removed, same type, different size) become ONE card with a size switch."""
     f = DATA / "vino_products.json"
     if not f.exists():
         return ""
     d = _json.loads(f.read_text(encoding="utf-8"))
-    prods = sorted(d["products"], key=lambda p: (not p["in_stock"],))  # stable: in stock first
-    cards = []
-    for p in prods:
-        paras = [x.strip() for x in p["desc"].split("\n") if x.strip()]
-        thin = len(p["desc"]) < 150
-        first = _html.escape(paras[0]) if paras else ""
-        more = "".join(f"<p>{_html.escape(x)}</p>" for x in paras[1:])
-        tags = [t for t in (p.get("type") if p.get("type") not in (None, "None") else None, p.get("varietal") if p.get("varietal") not in (None, "None", p.get("type")) else None) if t]
-        meta = " &middot; ".join(_html.escape(x) for x in tags + ([f'{p["abv"]:g}% ABV'] if p.get("abv") else []) + ([p["size"]] if p.get("size") else []))
-        price = f'${p["price"]:,.2f}'.replace(".00", "")
-        if p["in_stock"]:
-            units = "Packs" if p["pack"] else "Bottles"
-            buy = f'<div class="vs-add-to-cart vs-horizontal" data-vs-product-id="{p["id"]}" data-vs-product-units="{units}"></div>'
+    groups = {}
+    order = []
+    for p in d["products"]:
+        p = dict(p)
+        if p["id"] in TYPE_OVERRIDE:
+            p["type"] = TYPE_OVERRIDE[p["id"]]
+        key = (SIZE_RE.sub("", p["name"]).strip().lower(), p.get("type"))
+        if key not in groups:
+            groups[key] = []
+            order.append(key)
+        groups[key].append(p)
+    cards_data = []
+    for key in order:
+        vs = groups[key]
+        if len(vs) > 1 and len({_size_label(v) for v in vs}) == len(vs):
+            vs.sort(key=lambda v: 0 if _size_label(v) == "750 ml" else 1)
+            MERGED_TWINS.append(SIZE_RE.sub("", vs[0]["name"]).strip() + " (" + " / ".join(_size_label(v) for v in vs) + ")")
+            cards_data.append(vs)
         else:
-            buy = '<p class="wc-out">Sold out online. Ask us at the bar.</p>'
-        details = ('<details class="wc-more"><summary>More about this wine</summary>' + more + '</details>') if more else ''
-        cards.append(f"""<article class="wine-card{'' if p["in_stock"] else ' sold'}">
-  <div class="wc-img"><img src="{_html.escape(p["img"])}" alt="{_html.escape(p["name"])} bottle" loading="lazy"></div>
+            for v in vs:
+                cards_data.append([v])
+    cards_data.sort(key=lambda vs: (not any(v["in_stock"] for v in vs),))  # stable: in stock first
+    cards = []
+    counts = {k: 0 for k, _ in FILTERS}
+    for vs in cards_data:
+        p = next((v for v in vs if v["in_stock"]), vs[0])
+        multi = len(vs) > 1
+        name = SIZE_RE.sub("", p["name"]).strip() if multi else p["name"]
+        grp = _group(p)
+        counts["all"] += 1
+        counts[grp] += 1
+        paras = [_html.unescape(x).strip() for x in p["desc"].split("\n") if x.strip() and x.strip().lower() != "unlock the experience!"]
+        thin = len(p["desc"]) < 150
+        long_ = len(" ".join(paras)) > 110
+        tags = [t for t in (p.get("type") if p.get("type") not in (None, "None") else None, p.get("varietal") if p.get("varietal") not in (None, "None", p.get("type")) else None) if t]
+        abv = [f'{p["abv"]:g}% ABV'] if p.get("abv") else []
+        meta = " &middot; ".join(_html.escape(x) for x in tags + abv + ([] if multi or not p.get("size") else [_size_label(p)]))
+        sw = ""
+        buys = []
+        for v in vs:
+            units = "Packs" if v["pack"] else "Bottles"
+            if v["in_stock"]:
+                buy = f'<div class="vs-add-to-cart vs-horizontal" data-vs-product-id="{v["id"]}" data-vs-product-units="{units}"></div>'
+            else:
+                buy = '<p class="wc-out">Sold out online. Ask us at the bar.</p>'
+            buys.append(f'<div class="wc-variant{"" if v is p else " is-off"}" data-size="{_size_label(v)}" data-vid="{v["id"]}"><span class="wc-price">{_price(v["price"])}</span>{buy}</div>')
+        if multi:
+            btns = "".join(f'<button type="button" class="wc-sz" aria-pressed="{"true" if v is p else "false"}" data-vid="{v["id"]}">{_size_label(v)}</button>' for v in vs)
+            sw = f'<div class="wc-sizes" role="group" aria-label="Bottle size for {_html.escape(name)}" hidden>{btns}</div>'
+        more = '<button type="button" class="wc-morebtn" aria-expanded="false" hidden>More about this wine</button>' if long_ else ""
+        sold = not any(v["in_stock"] for v in vs)
+        cards.append(f"""<article class="wine-card{' sold' if sold else ''}" data-group="{grp}">
+  <div class="wc-img"><img src="{_html.escape(p["img"])}" alt="{_html.escape(name)} bottle" loading="lazy"></div>
   <div class="wc-body">
     <p class="wc-meta">{meta}</p>
-    <h3>{_html.escape(p["name"])}</h3>
-    <p class="wc-desc">{first}</p>
-    {details}
+    <h3>{_html.escape(name)}</h3>
+    <div class="wc-desc{' clamp' if long_ else ''}">{"".join("<p>" + _html.escape(x) + "</p>" for x in paras)}</div>
+    {more}
     {ph("nicer description to write") if thin else ""}
-    <div class="wc-buy"><span class="wc-price">{price}</span>{buy}</div>
+    {sw}
+    <div class="wc-buy">{"".join(buys)}</div>
   </div>
 </article>""")
+    print("filter counts:", counts)
+    chips = "".join(f'<button type="button" class="wc-chip" data-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">{lab}</button>' for k, lab in FILTERS)
     return f"""
 <section class="section" id="shop-wines">
   <div class="wrap">
     <div class="center"><p class="eyebrow">Order online</p><h2>Shop Our Wines</h2>
-    <p class="lead">Pick your bottles and add them to your cart right here. You only go to Vinoshipper, our secure online shop, when you check out. Free shipping on 12 bottles or more.</p></div>
+    <p class="lead">Add bottles to your cart right here. You go to Vinoshipper, our secure online shop, only to check out. Free shipping on 12 bottles or more.</p></div>
+    <div class="wc-filters" id="wc-filters" role="group" aria-label="Filter wines by type" hidden>{chips}</div>
+    <p class="wc-status" id="wc-status" role="status" aria-live="polite"></p>
     <div class="wine-grid" id="wine-grid">{"".join(cards)}</div>
     <p class="shop-fail" id="shop-fail" hidden>Our online cart did not load. You can still <a href="{SHOP}" target="_blank" rel="noopener">shop all our wines on Vinoshipper</a>.</p>
     <p class="center shop-fallback">Prefer to browse there? <a href="{SHOP}" target="_blank" rel="noopener">See the full shop on Vinoshipper</a>. We ship to many states; Vinoshipper checks yours at checkout.</p>
-    <div class="note" style="margin-top:16px"><strong>Draft note:</strong> Names, prices, photos and descriptions are Vinoshipper's own, pulled {d["pulled"]} (data/vino_products.json). Yellow boxes mark thin descriptions to rewrite. Add to cart needs the Vinoshipper Injector to be allowed on this web address in the Vinoshipper account (Account, Integration - Injector).</div>
+    <div class="note" style="margin-top:16px"><strong>Draft note:</strong> Names, prices, photos and descriptions are Vinoshipper's own, pulled {d["pulled"]} (data/vino_products.json). Size twins (750 ml and 1.5 L) share one card; both Reunion items are shown as one ros&eacute; (our typing only). Yellow boxes mark thin descriptions to rewrite. Add to cart needs the Vinoshipper Injector to be allowed on this web address in the Vinoshipper account (Account, Integration - Injector).</div>
   </div>
 </section>
 <script>
@@ -1031,34 +1097,16 @@ window.document.addEventListener('vinoshipper:loaded', function () {{
 </script>
 """
 
+
 wine = f"""
 {hero2("WINE-HERO", '<h1>Our Wines</h1><p>Made here in North East, PA.</p>', short=True)}
-{wine_shop()}
 
-<section class="section" id="wine">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">Wine</p>
-      <h2>Our Wines</h2>
-      <p>Lake Erie gives us warm falls, so our grapes get extra time to ripen. Our sandy soil helps the flavor too.</p>
-      <p>We make sweet and dry wines. Try a tasting flight at the bar to find your favorite. {ph("wine glass and flight prices (sheet 'drinks' tab is empty)")}</p>
-      <ul class="ticks">
-        <li>Sweet and semi-sweet wines {ph("list wine names")}</li>
-        <li>Dry reds and whites {ph("list wine names")}</li>
-        <li>Free shipping on 12 bottles or more</li>
-      </ul>
-      <div class="btn-row"><a class="btn gold" href="{SHOP}" target="_blank" rel="noopener">Shop Wine Online</a></div>
-    </div>
-    {slot("WINE-TASTING")}
-  </div>
-  <div class="wrap" style="margin-top:40px">
-    <h3 class="center">Some of our wines</h3>
-    <div class="bottles">{BOTTLES}</div>
-    <p class="center" style="margin-top:12px;color:var(--muted)">New on the shelf: <b>Grüner Veltliner</b>. Rosé fans, try <b>Double Play Rosé</b>.</p>
-    <div class="note" style="margin-top:16px"><strong>Draft note:</strong> Bottle photos are from 2022 (Dropbox). Please confirm which wines we still make, and add one line for each (sweet or dry, what it tastes like). {ph("current wine list")}</div>
+<section class="section wine-intro" id="wine">
+  <div class="wrap">
+    <p class="center">Lake Erie gives us warm falls, so our grapes get extra time to ripen, and our sandy soil helps the flavor too. We make sweet and dry wines. Try a tasting flight at the bar to find your favorite. <span class="wi-ph">{ph("wine glass and flight prices (sheet 'drinks' tab is empty)")}</span></p>
   </div>
 </section>
-
+{wine_shop()}
 <section class="section alt" id="where-to-buy">
   <div class="wrap">
     <div class="center"><p class="eyebrow">Near you</p><h2>Find Arundel wine near me</h2><p class="lead">Tap the button and we will list the closest stores that carry our wine. Your location stays in your browser. We never see it or save it.</p></div>
@@ -1073,6 +1121,7 @@ wine = f"""
       </div>
       <div id="finder-list" class="finder-list" aria-live="polite"></div>
       <p class="center" style="margin-top:16px"><button type="button" class="btn outline" id="finder-more" hidden>Show all stores</button></p>
+      <details class="finder-all"><summary>See all {STORE_COUNT} stores</summary><div id="finder-all-list" class="finder-list"></div></details>
       <noscript><p class="center">Turn on JavaScript to use the store finder, or see the map below.</p></noscript>
     </div>
     <details class="finder-map">
@@ -1429,5 +1478,6 @@ if __name__ == "__main__":
         print("wrote", fname)
     real = sorted(k for k, v in SLOT_USED.items() if v == "photo")
     gray = sorted(k for k, v in SLOT_USED.items() if v == "placeholder")
+    print("merged size twins:", MERGED_TWINS)
     print(f"photo slots: {len(SLOT_USED)} total, {len(real)} real photo, {len(gray)} placeholder")
     print("placeholders:", ", ".join(gray))

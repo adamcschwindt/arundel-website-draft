@@ -395,3 +395,47 @@ html.leaving body{opacity:0;transition:opacity .18s ease}
 .wine-card details.wc-more[open] summary::after{content:"\2013";float:none;margin-left:.4em}
 .wc-price{flex:1 1 100%}
 .wc-buy .vs-add-to-cart{flex:1 1 100%}
+
+/* ---- Wine page, compact (12/21) ---- */
+.wine-intro{padding:28px 0 8px}
+.wine-intro p{max-width:760px;margin:0 auto}
+.wi-ph{font-size:.8rem}
+#shop-wines.section{padding-top:28px}
+.wine-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+@media (min-width:800px){.wine-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+@media (min-width:1100px){.wine-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.wc-img{height:150px;padding:10px}
+@media (min-width:800px){.wc-img{height:170px}}
+.wc-body{padding:12px 14px 14px}
+.wine-card h3{font-size:1.1rem;margin-bottom:.25em}
+@media (min-width:800px){.wine-card h3{font-size:1.2rem}}
+.wc-meta{font-size:.68rem;margin-bottom:.25em}
+.wc-desc{font-size:.88rem;margin-bottom:.4em}
+.wc-desc p{margin:0 0 .5em}
+.js .wc-desc.clamp:not(.open){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+.js .wc-desc.clamp:not(.open) p:not(:first-child){display:none}
+.wc-morebtn{background:none;border:0;padding:0;margin:0 0 .6em;text-align:left;font:inherit;font-size:.88rem;font-weight:600;color:var(--wine);cursor:pointer;text-decoration:underline}
+.wc-morebtn:focus-visible,.wc-chip:focus-visible,.wc-sz:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wc-filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.wc-filters[hidden],.wc-sizes[hidden],.wc-morebtn[hidden]{display:none}
+.wc-chip{font:inherit;font-size:.92rem;font-weight:600;padding:8px 16px;border:2px solid var(--gold);border-radius:999px;background:#fff;color:var(--wine-dark);cursor:pointer;transition:background .15s,color .15s}
+.wc-chip[aria-pressed="true"]{background:var(--wine);border-color:var(--wine);color:#fff}
+.wc-status{text-align:center;color:var(--muted);font-size:.85rem;margin:8px 0 0;min-height:1.2em}
+.wine-card{transition:opacity .18s ease,transform .2s,box-shadow .2s}
+.wine-card.is-fading{opacity:0}
+.wine-card[hidden]{display:none}
+.wc-sizes{display:inline-flex;gap:0;margin:0 0 .6em;border:2px solid var(--line);border-radius:999px;overflow:hidden;align-self:flex-start}
+.wc-sz{font:inherit;font-size:.78rem;font-weight:600;padding:4px 10px;border:0;background:#fff;color:var(--wine-dark);cursor:pointer}
+.wc-sz[aria-pressed="true"]{background:var(--wine);color:#fff}
+.wc-buy{padding-top:10px;display:block}
+.wc-variant{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.wc-variant.is-off{display:none}
+.wc-price{font-size:1.35rem;flex:1 1 100%}
+.wc-variant .vs-add-to-cart{flex:1 1 100%}
+.wc-out{font-size:.82rem}
+/* store finder: list collapsed until used */
+.finder-all{margin-top:14px;max-width:760px;margin-left:auto;margin-right:auto}
+.finder-all summary{font-weight:600;cursor:pointer;text-align:center}
+.finder-all .finder-list{margin-top:10px}
+.finder-list:empty{display:none}
+.btn[hidden]{display:none}

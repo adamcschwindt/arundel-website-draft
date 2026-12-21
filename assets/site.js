@@ -122,6 +122,7 @@
   var go = document.getElementById('finder-go'), msg = document.getElementById('finder-msg');
   var q = document.getElementById('finder-q'), list = document.getElementById('finder-list');
   var more = document.getElementById('finder-more');
+  var allList = document.getElementById('finder-all-list');
   var here = null, showAll = false, NEAR = 10;
 
   function town(a) { var p = a.split(','); return p.length > 1 ? p[p.length - 2].trim() : a; }
@@ -143,6 +144,7 @@
 
   function render() {
     var term = q.value.trim().toLowerCase(), rows = stores.slice(), html = '';
+    if (!term && !here) { list.innerHTML = ''; more.hidden = true; return; }
     if (term) rows = rows.filter(function (s) { return s.k.indexOf(term) > -1; });
     if (!rows.length) { list.innerHTML = '<p class="finder-empty">No stores match that. Try a nearby town, or clear the box.</p>'; more.hidden = true; return; }
     if (here && !term) {
@@ -155,11 +157,7 @@
       rows.sort(function (a, b) { return (a.d == null) - (b.d == null) || a.d - b.d; });
       html = rows.map(row).join(''); more.hidden = true;
     } else {
-      var by = {}; rows.forEach(function (s) { (by[s.t] = by[s.t] || []).push(s); });
-      Object.keys(by).sort().forEach(function (t) {
-        html += '<h3 class="finder-town">' + esc(t) + '</h3>' + by[t].map(row).join('');
-      });
-      more.hidden = true;
+      list.innerHTML = ''; more.hidden = true; return;
     }
     list.innerHTML = html;
   }
@@ -189,5 +187,62 @@
   });
   more.addEventListener('click', function () { showAll = !showAll; render(); });
   q.addEventListener('input', render);
+  (function () {
+    var by = {}, h = '';
+    stores.forEach(function (s) { (by[s.t] = by[s.t] || []).push(s); });
+    Object.keys(by).sort().forEach(function (t) { h += '<h3 class="finder-town">' + esc(t) + '</h3>' + by[t].map(row).join(''); });
+    if (allList) allList.innerHTML = h;
+  })();
   render();
+})();
+
+// ---- Wine page: shop filters, size switch, "More about this wine"
+(function () {
+  var grid = document.getElementById('wine-grid'), bar = document.getElementById('wc-filters');
+  if (!grid) return;
+  var cards = [].slice.call(grid.querySelectorAll('.wine-card')), st = document.getElementById('wc-status');
+  var chips = bar ? [].slice.call(bar.querySelectorAll('.wc-chip')) : [];
+  if (bar) bar.hidden = false;
+  [].forEach.call(grid.querySelectorAll('.wc-sizes'), function (g) { g.hidden = false; });
+  [].forEach.call(grid.querySelectorAll('.wc-morebtn'), function (b) { b.hidden = false; });
+
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      var f = c.getAttribute('data-filter'), n = 0;
+      chips.forEach(function (x) { x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+      cards.forEach(function (card) {
+        var show = f === 'all' || card.getAttribute('data-group') === f;
+        if (show) n++;
+        clearTimeout(card._t);
+        if (show) {
+          if (card.hidden) { card.classList.add('is-fading'); card.hidden = false; void card.offsetWidth; }
+          card.classList.remove('is-fading');
+        } else if (!card.hidden) {
+          card.classList.add('is-fading');
+          card._t = setTimeout(function () { card.hidden = true; }, 180);
+        }
+      });
+      if (st) st.textContent = 'Showing ' + n + (n === 1 ? ' wine' : ' wines') + (f === 'all' ? '.' : ' in ' + c.textContent + '.');
+    });
+  });
+
+  [].forEach.call(grid.querySelectorAll('.wc-sizes'), function (g) {
+    var card = g.closest('.wine-card');
+    [].forEach.call(g.querySelectorAll('.wc-sz'), function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-vid');
+        [].forEach.call(g.querySelectorAll('.wc-sz'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        [].forEach.call(card.querySelectorAll('.wc-variant'), function (v) { v.classList.toggle('is-off', v.getAttribute('data-vid') !== id); });
+      });
+    });
+  });
+
+  [].forEach.call(grid.querySelectorAll('.wc-morebtn'), function (b) {
+    var d = b.parentNode.querySelector('.wc-desc');
+    b.addEventListener('click', function () {
+      var open = d.classList.toggle('open');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      b.textContent = open ? 'Show less' : 'More about this wine';
+    });
+  });
 })();
