@@ -269,7 +269,7 @@ ALT = {
     "MADE-WINE": "Rose-colored wine flowing through a clear pipe on the bottling line",
     "MADE-BEER": "A pressure gauge on a steel keg during carbonation testing",
     "MADE-CIDER": "Apples tumbling from a crate on the way to the press",
-    "BEER-HERO": "A flight of four Arundel glasses (two wine, two beer) on the bar under red pendant lights and wooden beams",
+    "BEER-HERO": "Two pints of Arundel beer, one golden and one amber, in front of a crackling fireplace",
     "WINE-HERO": "Rows of grapevines in autumn under a pale sky",
     "EVENTS-HERO": "A crowd dancing and sitting at a summer evening event under the covered pavilions and tent in the vineyard",
     "EVENTS-SUNDAY": "Two musicians with guitars standing on the lawn in front of the red barn and vines",
