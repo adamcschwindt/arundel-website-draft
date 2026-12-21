@@ -9,10 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=cb4f06504f">
+<link rel="stylesheet" href="assets/style.css?v=8131e041fd">
 </head>
 <body>
-<div class="draft-bar">DRAFT for board review – not the live website. Yellow boxes = items to check. Photos from Arundel Instagram.</div>
+<div class="draft-bar">DRAFT for board review – not the live website. Yellow boxes = items to check. Gray boxes = photos still to come.</div>
 
 <div class="age-gate" id="age-gate" hidden role="dialog" aria-modal="true" aria-labelledby="age-title">
   <div class="age-box">
@@ -28,19 +28,27 @@
   <div class="wrap header-row">
     <a class="brand" href="index.html"><b>Arundel</b><span>Cellars &amp; Brewing Co.</span></a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="nav" id="nav"><a href="index.html">Home</a><a href="drinks.html">Wine</a><a href="beer-cider.html">Beer &amp; Cider</a><a href="menu.html" aria-current="page">Food Menu</a><a href="events.html">Events &amp; Music</a><a href="wine-club.html">Wine Club</a><a href="mug-club.html">Mug Club</a><a href="visit.html">Visit</a><a href="about.html">About</a><a href="contact.html">Contact</a><a class="btn gold" href="https://vinoshipper.com/shop/arundel_cellars_brewing_co" target="_blank" rel="noopener">Shop Wine</a></nav>
+    <nav class="nav" id="nav"><a href="index.html">Home</a><a href="visit.html">Visit</a><a href="menu.html" aria-current="page">Food Menu</a><a href="beer-cider.html">Beer &amp; Cider</a><a href="wine.html">Wine</a><a href="events.html">Events &amp; Music</a><a href="mug-club.html">Mug Club</a><a href="private-events.html">Private Events</a><a href="about.html">About</a><a href="shop.html">Shop</a><a class="btn gold" href="https://vinoshipper.com/shop/arundel_cellars_brewing_co" target="_blank" rel="noopener">Buy Wine</a></nav>
   </div>
 </header>
 
 <main>
 
-<section class="hero short" style="background-image:url('img/ig_62.jpg')">
-  <div class="wrap"><h1>Food Menu</h1><p>Shareables, sandwiches, wraps and flatbreads.</p></div>
-</section>
+<section class="hero2 short"><div class="hero-media"><div class="slot empty  " data-slot="MENU-HERO" role="img" aria-label="Photo to come: Overhead of 4-5 dishes on the bar"><div><b>MENU-HERO</b><span>Overhead of 4-5 dishes on the bar</span></div><i>16:9 · 2400x1350</i></div></div><div class="hero-over"><div class="wrap"><h1>Food Menu</h1><p>Shareables, sandwiches, wraps and flatbreads.</p></div></div></section>
 
-<section class="section">
+<section class="section" id="specials">
   <div class="wrap">
     
+    <div class="grid two" style="align-items:center;margin-bottom:40px">
+      <div>
+        <p class="eyebrow">Right now</p>
+        <h2>Winter Specials</h2>
+        <p>Our seasonal menu changes a few times a year. Ask your server, or call <a href="tel:+18147251079">814-725-1079</a>.</p>
+        <div class="btn-row"><a class="btn" href="#specials-art">See the card</a></div>
+        <p class="cat-note" style="margin-top:10px"><span class="ph">[PLACEHOLDER: DoorDash button (link from the live Menu page); 'Order for pickup' button only if Toast online ordering is turned on]</span></p>
+      </div>
+      <div id="specials-art" style="max-width:420px;justify-self:center;width:100%"><figure class="slot r45 " data-slot="MENU-SPECIALS-ART"><img src="img/site/menu-specials-art.jpg" alt="The Winter Specials menu card with plates, starters, soups, dessert and winter cocktails" loading="lazy"></figure></div>
+    </div>
 
     <div class="center"><p class="eyebrow">Monday – Friday, 11am – 3pm</p><h2>Lunch Specials</h2></div>
     <div class="specials" style="margin:20px 0 48px">
@@ -48,16 +56,12 @@
     </div>
 
     <div class="menu-cols">
-      <div class="menu-cat"><h2>Shareables</h2><div class="item"><h3>Meat and Cheese Platter</h3><span class="price">$22</span><p>A mix of cheeses, meats and Mediterranean olives, with our dark ale whole grain mustard and crackers.</p></div><div class="item"><h3>Pulled Pork Nachos</h3><span class="price">$17.5</span><p>Tortilla chips with pulled pork, melted cheddar, black olives and sour cream.</p></div><div class="item"><h3>Veggies with Hummus</h3><span class="price">$15</span><p>Roasted red pepper hummus with crackers*, green pepper, cherry tomatoes, carrots and cucumber.</p></div><div class="item"><h3>Chicken Wing Dip</h3><span class="price">$12</span><p>Spicy buffalo chicken dip with tortilla chips.</p></div><div class="item"><h3>Classic Chips and Salsa</h3><span class="price">$9</span><p>Tortilla chips with fresh medium salsa.</p></div><div class="item"><h3>Bavarian Pretzels</h3><span class="price">$7</span><p>Two warm salted soft pretzels with cheese dip.</p></div></div><div class="menu-cat"><h2>Salad</h2><div class="item"><h3>Grilled Chicken Salad</h3><span class="price">$17</span><p>Spring mix, cucumber, cherry tomatoes, avocado, tortilla strips and grilled chicken. Your choice of dressing.</p></div><p class="cat-note" style="margin-top:12px"><b>Dressings:</b> Ranch, Italian, Balsamic Vinaigrette, Thousand Island, Toasted Sesame Ginger</p></div><div class="menu-cat"><h2>Sandwiches &amp; Wraps</h2><p class="cat-note">Served with kettle chips. Swap for a side salad for $3.</p><div class="item"><h3>Turkey Pesto Panini</h3><span class="price">$17</span><p>Turkey on ciabatta with melted provolone, tomato and pesto.</p></div><div class="item"><h3>Buffalo Chicken Panini</h3><span class="price">$17</span><p>Pressed ciabatta with grilled chicken, buffalo chicken dip and bacon.</p></div><div class="item"><h3>Pulled Pork Sandwich</h3><span class="price">$17</span><p>BBQ pulled pork made with our Spiked Hard Cider, on a demi-baguette. Pickles on the side.</p></div><div class="item"><h3>French Dip Sandwich</h3><span class="price">$17</span><p>Thin-sliced roast beef and provolone on a warm demi-baguette, with au jus.</p></div><div class="item"><h3>Reuben</h3><span class="price">$17</span><p>Corned beef, melted swiss, sauerkraut and thousand island on toasted rye.</p></div><div class="item"><h3>Turkey Cucumber Wrap</h3><span class="price">$17</span><p>Turkey, cucumber and lettuce in a sun-dried tomato wrap. Your choice of dressing.</p></div><div class="item"><h3>Chicken Bacon Wrap</h3><span class="price">$17</span><p>Grilled chicken, cucumber, bacon, shredded cheese and lettuce in a sun-dried tomato wrap.</p></div><div class="item"><h3>Chicken Quesadilla</h3><span class="price">$17</span><p>Grilled chicken, cheddar, onions, green peppers and black olives. With salsa, sour cream and corn chips.</p></div></div><div class="menu-cat"><h2>Flatbreads</h2><div class="item"><h3>Pepperoni Pizza</h3><span class="price">$12</span><p>Marinara, pepperoni and mozzarella.</p></div><div class="item"><h3>BBQ Chicken</h3><span class="price">$14</span><p>BBQ sauce, chicken, bacon, mozzarella and a ranch drizzle.</p></div><div class="item"><h3>Mediterranean</h3><span class="price">$14</span><p>Pesto, olives, red onion, artichoke, chicken and feta.</p></div></div><div class="menu-cat"><h2>Non-Alcoholic Drinks</h2><div class="item"><h3>Bottled water, juice or canned soda</h3><span class="price">$2</span></div><div class="item"><h3>Coffee</h3><span class="price">$2</span></div></div>
-      <div class="menu-cat">
-        <h2>Seasonal Specials</h2>
-        <p class="cat-note">We have rotating seasonal specials. Call <a href="tel:+18147251079">814-725-1079</a> or ask your server. <span class="ph">[PLACEHOLDER: list current specials, or remove]</span></p>
-      </div>
+      <div class="menu-cat"><h2>Shareables</h2><div class="slot-row"><div class="slot empty r11 " data-slot="MENU-PLATTER" role="img" aria-label="Photo to come: Meat and cheese platter close-up"><div><b>MENU-PLATTER</b><span>Meat and cheese platter close-up</span></div><i>1:1 · 1080x1080</i></div><div class="slot empty r11 " data-slot="MENU-NACHOS" role="img" aria-label="Photo to come: Pulled pork nachos"><div><b>MENU-NACHOS</b><span>Pulled pork nachos</span></div><i>1:1 · 1080x1080</i></div></div><div class="item"><h3>Meat and Cheese Platter</h3><span class="price">$22</span><p>A mix of cheeses, meats and Mediterranean olives, with our dark ale whole grain mustard and crackers.</p></div><div class="item"><h3>Pulled Pork Nachos</h3><span class="price">$17.5</span><p>Tortilla chips with pulled pork, melted cheddar, black olives and sour cream.</p></div><div class="item"><h3>Veggies with Hummus</h3><span class="price">$15</span><p>Roasted red pepper hummus with crackers*, green pepper, cherry tomatoes, carrots and cucumber.</p></div><div class="item"><h3>Chicken Wing Dip</h3><span class="price">$12</span><p>Spicy buffalo chicken dip with tortilla chips.</p></div><div class="item"><h3>Classic Chips and Salsa</h3><span class="price">$9</span><p>Tortilla chips with fresh medium salsa.</p></div><div class="item"><h3>Bavarian Pretzels</h3><span class="price">$7</span><p>Two warm salted soft pretzels with cheese dip.</p></div></div><div class="menu-cat"><h2>Salad</h2><div class="slot-row"><figure class="slot r11 " data-slot="MENU-SALAD"><img src="img/site/menu-salad.jpg" alt="A strawberry salad with feta and nuts, with two beers behind it" loading="lazy"></figure></div><div class="item"><h3>Grilled Chicken Salad</h3><span class="price">$17</span><p>Spring mix, cucumber, cherry tomatoes, avocado, tortilla strips and grilled chicken. Your choice of dressing.</p></div><p class="cat-note" style="margin-top:12px"><b>Dressings:</b> Ranch, Italian, Balsamic Vinaigrette, Thousand Island, Toasted Sesame Ginger</p></div><div class="menu-cat"><h2>Sandwiches &amp; Wraps</h2><div class="slot-row"><figure class="slot r11 " data-slot="MENU-SANDWICH"><img src="img/site/menu-sandwich.jpg" alt="A panini cut in half with potato chips in a red checkered basket, next to a mug" loading="lazy"></figure></div><p class="cat-note">Served with kettle chips. Swap for a side salad for $3.</p><div class="item"><h3>Turkey Pesto Panini</h3><span class="price">$17</span><p>Turkey on ciabatta with melted provolone, tomato and pesto.</p></div><div class="item"><h3>Buffalo Chicken Panini</h3><span class="price">$17</span><p>Pressed ciabatta with grilled chicken, buffalo chicken dip and bacon.</p></div><div class="item"><h3>Pulled Pork Sandwich</h3><span class="price">$17</span><p>BBQ pulled pork made with our Spiked Hard Cider, on a demi-baguette. Pickles on the side.</p></div><div class="item"><h3>French Dip Sandwich</h3><span class="price">$17</span><p>Thin-sliced roast beef and provolone on a warm demi-baguette, with au jus.</p></div><div class="item"><h3>Reuben</h3><span class="price">$17</span><p>Corned beef, melted swiss, sauerkraut and thousand island on toasted rye.</p></div><div class="item"><h3>Turkey Cucumber Wrap</h3><span class="price">$17</span><p>Turkey, cucumber and lettuce in a sun-dried tomato wrap. Your choice of dressing.</p></div><div class="item"><h3>Chicken Bacon Wrap</h3><span class="price">$17</span><p>Grilled chicken, cucumber, bacon, shredded cheese and lettuce in a sun-dried tomato wrap.</p></div><div class="item"><h3>Chicken Quesadilla</h3><span class="price">$17</span><p>Grilled chicken, cheddar, onions, green peppers and black olives. With salsa, sour cream and corn chips.</p></div></div><div class="menu-cat"><h2>Flatbreads</h2><div class="slot-row"><div class="slot empty r11 " data-slot="MENU-FLATBREAD" role="img" aria-label="Photo to come: Pepperoni flatbread on a board"><div><b>MENU-FLATBREAD</b><span>Pepperoni flatbread on a board</span></div><i>1:1 · 1080x1080</i></div></div><div class="item"><h3>Pepperoni Pizza</h3><span class="price">$12</span><p>Marinara, pepperoni and mozzarella.</p></div><div class="item"><h3>BBQ Chicken</h3><span class="price">$14</span><p>BBQ sauce, chicken, bacon, mozzarella and a ranch drizzle.</p></div><div class="item"><h3>Mediterranean</h3><span class="price">$14</span><p>Pesto, olives, red onion, artichoke, chicken and feta.</p></div></div><div class="menu-cat"><h2>Non-Alcoholic Drinks</h2><div class="item"><h3>Bottled water, juice or canned soda</h3><span class="price">$2</span></div><div class="item"><h3>Coffee</h3><span class="price">$2</span></div></div>
       
     </div>
 
     <p style="color:var(--muted);font-size:.92rem">*Gluten free crackers are available for $2 extra. All food is made in a kitchen that also handles gluten.</p>
-    <div class="btn-row" style="margin-top:20px"><a class="btn" href="visit.html">Plan Your Visit</a><a class="btn outline" href="drinks.html">See Our Drinks</a></div>
+    <div class="btn-row" style="margin-top:20px"><a class="btn" href="visit.html">Plan Your Visit</a><a class="btn outline" href="beer-cider.html">See Our Beer &amp; Cider</a></div>
   </div>
 </section>
 
@@ -88,27 +92,26 @@
           <li><a href="events.html">Events &amp; Music</a></li>
           <li><a href="visit.html">Hours &amp; Directions</a></li>
           <li><a href="visit.html#faq">FAQs</a></li>
-          <li><a href="contact.html#private-events">Private Events</a></li>
+          <li><a href="private-events.html">Private Events &amp; Contact</a></li>
         </ul>
       </div>
       <div>
         <h4>Shop &amp; Join</h4>
         <ul>
           <li><a href="https://vinoshipper.com/shop/arundel_cellars_brewing_co" target="_blank" rel="noopener">Shop Wine Online</a></li>
-          <li><a href="wine-club.html">Wine Club</a></li>
-          <li><a href="mug-club.html">Mug Club</a></li>
-          <li><a href="https://www.toasttab.com/arundel-cellars-brewing-co-11727-east-main-rd/giftcards" target="_blank" rel="noopener">Gift Cards</a></li>
+                    <li><a href="mug-club.html">Mug Club</a></li>
+          <li><a href="shop.html">Gift Cards &amp; Merch</a></li>
           <li><a href="https://www.toasttab.com/arundel-cellars-brewing-co-11727-east-main-rd/marketing-signup" target="_blank" rel="noopener">Get Our Newsletter</a></li>
-          <li><a href="contact.html#jobs">Jobs</a></li>
+          <li><a href="jobs.html">Jobs</a></li>
         </ul>
       </div>
     </div>
     <div class="fine">
       Please drink responsibly. You must be 21+ to buy alcohol. ·
-      <a href="privacy.html">Privacy &amp; Text Terms</a> · <a href="credits.html">Photo credits</a>
+      <a href="privacy.html">Privacy &amp; Text Terms</a> · <a href="credits.html">Photo credits</a> · Last updated December 21, 2026
     </div>
   </div>
 </footer>
-<script src="assets/site.js?v=cb4f06504f"></script>
+<script src="assets/site.js?v=8131e041fd"></script>
 </body>
 </html>

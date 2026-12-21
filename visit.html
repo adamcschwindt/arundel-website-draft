@@ -9,10 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=cb4f06504f">
+<link rel="stylesheet" href="assets/style.css?v=8131e041fd">
 </head>
 <body>
-<div class="draft-bar">DRAFT for board review – not the live website. Yellow boxes = items to check. Photos from Arundel Instagram.</div>
+<div class="draft-bar">DRAFT for board review – not the live website. Yellow boxes = items to check. Gray boxes = photos still to come.</div>
 
 <div class="age-gate" id="age-gate" hidden role="dialog" aria-modal="true" aria-labelledby="age-title">
   <div class="age-box">
@@ -28,16 +28,16 @@
   <div class="wrap header-row">
     <a class="brand" href="index.html"><b>Arundel</b><span>Cellars &amp; Brewing Co.</span></a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="nav" id="nav"><a href="index.html">Home</a><a href="drinks.html">Wine</a><a href="beer-cider.html">Beer &amp; Cider</a><a href="menu.html">Food Menu</a><a href="events.html">Events &amp; Music</a><a href="wine-club.html">Wine Club</a><a href="mug-club.html">Mug Club</a><a href="visit.html" aria-current="page">Visit</a><a href="about.html">About</a><a href="contact.html">Contact</a><a class="btn gold" href="https://vinoshipper.com/shop/arundel_cellars_brewing_co" target="_blank" rel="noopener">Shop Wine</a></nav>
+    <nav class="nav" id="nav"><a href="index.html">Home</a><a href="visit.html" aria-current="page">Visit</a><a href="menu.html">Food Menu</a><a href="beer-cider.html">Beer &amp; Cider</a><a href="wine.html">Wine</a><a href="events.html">Events &amp; Music</a><a href="mug-club.html">Mug Club</a><a href="private-events.html">Private Events</a><a href="about.html">About</a><a href="shop.html">Shop</a><a class="btn gold" href="https://vinoshipper.com/shop/arundel_cellars_brewing_co" target="_blank" rel="noopener">Buy Wine</a></nav>
   </div>
 </header>
 
 <main>
 
-<section class="hero short" style="background-image:url('img/ig_60.jpg')">
-  <div class="wrap"><h1>Visit Us</h1><p>11727 East Main Rd, North East, PA 16428</p>
-  <div class="btn-row"><a class="btn gold" href="https://www.google.com/maps/dir/?api=1&destination=11727+E+Main+Rd,+North+East,+PA+16428" target="_blank" rel="noopener">Get Directions</a><a class="btn ghost" href="tel:+18147251079">Call 814-725-1079</a></div></div>
-</section>
+<section class="section" style="padding-bottom:0"><div class="wrap">
+  <p class="eyebrow">Hours &amp; directions</p><h1>Visit Us</h1><p class="lead">11727 East Main Rd, North East, PA 16428</p>
+  <div class="btn-row"><a class="btn gold" href="https://www.google.com/maps/dir/?api=1&destination=11727+E+Main+Rd,+North+East,+PA+16428" target="_blank" rel="noopener">Get Directions</a><a class="btn outline" href="tel:+18147251079">Call 814-725-1079</a></div>
+</div></section>
 
 <section class="section">
   <div class="wrap grid two" style="align-items:start">
@@ -45,10 +45,12 @@
       <h2>Hours</h2>
       <table class="hours"><tr><td>Monday</td><td>11am – 6pm</td></tr><tr><td>Tuesday</td><td>11am – 6pm</td></tr><tr><td>Wednesday</td><td>11am – 8pm</td></tr><tr><td>Thursday</td><td>11am – 6pm</td></tr><tr><td>Friday</td><td>11am – 9pm</td></tr><tr><td>Saturday</td><td>11am – 9pm</td></tr><tr><td>Sunday</td><td>12pm – 5pm</td></tr></table>
       <p style="margin-top:14px;color:var(--muted)">Lunch specials Mon–Fri, 11am–3pm. Live music Fridays 6–9pm and Sundays 1–4pm.</p>
-      <p style="color:var(--muted)">Holiday hours: <span class="ph">[PLACEHOLDER: holiday closures]</span></p>
+      <h3 style="margin-top:22px">Holiday closures</h3>
+      <p style="color:var(--muted)">Dec 25: Closed for Christmas<br>Jan 1: Closed for New Year&#x27;s Day</p>
     </div>
     <div>
-      <h2>Find us</h2>
+      <figure class="slot r32 " data-slot="VISIT-EXTERIOR"><img src="img/site/visit-exterior.jpg" alt="The red Arundel barn with its covered patio and gravel parking area" loading="lazy"></figure>
+      <h2 style="margin-top:20px">Find us</h2>
       <iframe class="map" src="https://www.google.com/maps?q=Arundel+Cellars+%26+Brewing+Co,+11727+E+Main+Rd,+North+East,+PA+16428&output=embed" loading="lazy" title="Map to Arundel Cellars"></iframe>
       <p style="margin-top:12px"><b>11727 East Main Rd, North East, PA 16428</b><br>On Route 20 (East Main Road), east of the town of North East. About 20 minutes from Erie. <span class="ph">[PLACEHOLDER: check driving directions and parking info]</span></p>
     </div>
@@ -57,7 +59,7 @@
 
 <section class="section alt">
   <div class="wrap split">
-    <div class="img" style="background-image:url('img/ig_75.jpg')"></div>
+    <figure class="slot r32 " data-slot="VISIT-PATIO"><img src="img/site/visit-patio.jpg" alt="The outdoor patio with picnic tables, red umbrellas and a stone wall" loading="lazy"></figure>
     <div>
       <h2>Good to know</h2>
       <ul class="ticks">
@@ -78,6 +80,7 @@
     <details><summary>Are you dog friendly?</summary><p>We love dogs! Dogs must stay on a leash and stay outside, on one of our patios or in the open area behind the building.</p></details>
     <details><summary>Can I buy wine to take home?</summary><p>Yes. Buy bottles at the bar, or <a href="https://vinoshipper.com/shop/arundel_cellars_brewing_co" target="_blank" rel="noopener">order online</a> and we ship to you. Free shipping on 12 bottles or more.</p></details>
     <details><summary>Do you sell gift cards?</summary><p>Yes. <a href="https://www.toasttab.com/arundel-cellars-brewing-co-11727-east-main-rd/giftcards" target="_blank" rel="noopener">Buy gift cards online</a> or at the bar.</p></details>
+    <details><summary>Can I host a party here?</summary><p>Yes. See <a href="private-events.html">Private Events &amp; Groups</a>.</p></details>
   </div>
 </section>
 
@@ -108,27 +111,26 @@
           <li><a href="events.html">Events &amp; Music</a></li>
           <li><a href="visit.html">Hours &amp; Directions</a></li>
           <li><a href="visit.html#faq">FAQs</a></li>
-          <li><a href="contact.html#private-events">Private Events</a></li>
+          <li><a href="private-events.html">Private Events &amp; Contact</a></li>
         </ul>
       </div>
       <div>
         <h4>Shop &amp; Join</h4>
         <ul>
           <li><a href="https://vinoshipper.com/shop/arundel_cellars_brewing_co" target="_blank" rel="noopener">Shop Wine Online</a></li>
-          <li><a href="wine-club.html">Wine Club</a></li>
-          <li><a href="mug-club.html">Mug Club</a></li>
-          <li><a href="https://www.toasttab.com/arundel-cellars-brewing-co-11727-east-main-rd/giftcards" target="_blank" rel="noopener">Gift Cards</a></li>
+                    <li><a href="mug-club.html">Mug Club</a></li>
+          <li><a href="shop.html">Gift Cards &amp; Merch</a></li>
           <li><a href="https://www.toasttab.com/arundel-cellars-brewing-co-11727-east-main-rd/marketing-signup" target="_blank" rel="noopener">Get Our Newsletter</a></li>
-          <li><a href="contact.html#jobs">Jobs</a></li>
+          <li><a href="jobs.html">Jobs</a></li>
         </ul>
       </div>
     </div>
     <div class="fine">
       Please drink responsibly. You must be 21+ to buy alcohol. ·
-      <a href="privacy.html">Privacy &amp; Text Terms</a> · <a href="credits.html">Photo credits</a>
+      <a href="privacy.html">Privacy &amp; Text Terms</a> · <a href="credits.html">Photo credits</a> · Last updated December 21, 2026
     </div>
   </div>
 </footer>
-<script src="assets/site.js?v=cb4f06504f"></script>
+<script src="assets/site.js?v=8131e041fd"></script>
 </body>
 </html>
