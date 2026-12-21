@@ -1104,6 +1104,7 @@ wine = f"""
 <section class="section wine-intro" id="wine">
   <div class="wrap">
     <p class="center">Lake Erie gives us warm falls, so our grapes get extra time to ripen, and our sandy soil helps the flavor too. We make sweet and dry wines. Try a tasting flight at the bar to find your favorite. <span class="wi-ph">{ph("wine glass and flight prices (sheet 'drinks' tab is empty)")}</span></p>
+    <p class="center" style="margin-top:12px;color:var(--muted)">At the bar only, new on the shelf: <b>Grüner Veltliner</b>. Rosé fans, try <b>Double Play Rosé</b>.</p>
   </div>
 </section>
 {wine_shop()}
