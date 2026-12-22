@@ -882,7 +882,7 @@ visit = f"""
     <details><summary>Are you dog friendly?</summary><p>We love dogs! Dogs must stay on a leash and stay outside, on one of our patios or in the open area behind the building.</p></details>
     <details><summary>Can I bring my kids?</summary><p>Yes. Kids are welcome with an adult. You must be 21+ to drink.</p></details>
     <details><summary>Can I buy wine to take home?</summary><p>Yes. Buy bottles at the bar, or <a href="{SHOP}" target="_blank" rel="noopener">order online</a> and we ship to you. Free shipping on 12 bottles or more.</p></details>
-    <details><summary>Do you offer case discounts?</summary><p>Yes. In our tasting room, save 5% when you buy 6 or more bottles, and 10% when you buy 12 or more.</p></details>
+    <details><summary>Do you offer case discounts?</summary><p>Yes. In our tasting room or online, save 5% when you buy 6 or more bottles, and 10% when you buy 12 or more. Online, the discount comes off at checkout.</p></details>
     <details><summary>Do you sell gift cards?</summary><p>Yes. <a href="{GIFT}" target="_blank" rel="noopener">Buy gift cards online</a> or at the bar.</p></details>
     <details><summary>Can I host a party here?</summary><p>Yes. See <a href="private-events.html">Private Events &amp; Groups</a>.</p></details>
   </div>
@@ -1098,7 +1098,7 @@ def wine_shop():
 <section class="section" id="shop-wines">
   <div class="wrap">
     <div class="center"><p class="eyebrow">Order online</p><h2>Shop Our Wines</h2>
-    <p class="lead">Add bottles to your cart here. Checkout is on Vinoshipper, our secure wine shop.<br><b>Free shipping on 12 bottles or more.</b><br>In our tasting room, save 5% on 6 or more bottles and 10% on 12 or more.</p></div>
+    <p class="lead">Add bottles to your cart here. Checkout is on Vinoshipper, our secure wine shop.<br><b>Free shipping on 12 bottles or more.</b><br>Save 5% on 6 or more bottles and 10% on 12 or more, in our tasting room or online at checkout.</p></div>
     <div class="wc-filters" id="wc-filters" role="group" aria-label="Filter wines by type" hidden>{chips}</div>
     <p class="wc-status" id="wc-status" role="status" aria-live="polite"></p>
     <div class="wine-grid" id="wine-grid">{"".join(cards)}</div>
