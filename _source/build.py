@@ -358,7 +358,7 @@ def money(p):
         v = float(p)
     except ValueError:
         return esc(p)
-    return f"{v:.2f}".rstrip("0").rstrip(".") if v != int(v) else str(int(v))
+    return f"{v:.2f}" if v != int(v) else str(int(v))
 
 MENU_ROWS, DRINK_ROWS, SPECIAL_ROWS, EVENT_ROWS = load("menu"), load("drinks"), load("specials"), load("events")
 NEEDS_PRICE = [r["item"] for r in MENU_ROWS + DRINK_ROWS if r.get("price_check", "").upper().startswith(("NEEDS", "CONFIRM"))]
@@ -469,7 +469,7 @@ def tap_cards(kind_filter):
         if (r.get("kind", "").lower() == "cider") != (kind_filter == "cider"):
             continue
         meta = " · ".join(x for x in (r.get("style"), (r["abv"] + ("" if r["abv"].endswith("%") else "%")) if r.get("abv") else "",
-                                       r.get("ibu", ""), (f'Untappd rating {r["rating"]} / 5') if r.get("rating") else "") if x)
+                                       (r["ibu"] + " IBU") if r.get("ibu") else "", (f'Untappd rating {r["rating"]} / 5') if r.get("rating") else "") if x)
         soon = '<span class="tag">Coming soon</span> ' if r["status"].lower() == "coming soon" else ""
         pr = f'<span class="price">${money(r["price"])}</span>' if r.get("price") else ""
         pour = f' ({esc(r["pour"])})' if r.get("pour") else ""
@@ -710,6 +710,16 @@ def menu_sections(rows, key, extra=None, slots=None):
 
 # ---------------------------------------------------------------- NEW SITEMAP PAGES
 SPECIALS_LABEL = "Winter Specials"   # becomes "Spring Specials" later (sheet settings tab planned)
+FOOD_HOURS = "Food is served every day, from open to close."
+# Menu rows whose section starts with "Winter Specials - " are the seasonal menu; the rest is the regular menu.
+SEASONAL_ROWS = [dict(r, section=r["section"].split(" - ", 1)[1]) for r in MENU_ROWS if r["section"].startswith(SPECIALS_LABEL + " - ")]
+REGULAR_ROWS = [r for r in MENU_ROWS if not r["section"].startswith(SPECIALS_LABEL + " - ")]
+
+def menu_switch(here):
+    """Food and drinks are two separate menus; this row of buttons on both pages switches between them."""
+    pages = [("menu.html", "Food Menu"), ("beer-cider.html", "Beer &amp; Cider Menu"), ("wine.html", "Wines")]
+    return ('<div class="btn-row" style="justify-content:center;margin-bottom:32px">' + "".join(
+        f'<a class="btn{"" if h == here else " outline"}" href="{h}"{" aria-current=page" if h == here else ""}>{t}</a>' for h, t in pages) + "</div>")
 
 def _time(r):
     def one(t):
@@ -756,7 +766,7 @@ home = f"""
       <p class="lead">Sweet or dry wine, a cold pint, or a hard cider. Try a flight and find your favorite.</p>
     </div>
     <div class="grid four" style="margin-top:28px">
-      <div class="card">{slot("HOME-CARD-FOOD")}<div class="body"><h3>Food</h3><p>Flatbreads, paninis, wraps, nachos and shareable platters.</p><a class="more" href="menu.html">The menu</a></div></div>
+      <div class="card">{slot("HOME-CARD-FOOD")}<div class="body"><h3>Food</h3><p>Flatbreads, paninis, wraps, nachos and shareable platters. Served every day, open to close.</p><a class="more" href="menu.html">The menu</a></div></div>
       <div class="card">{slot("HOME-CARD-BEER")}<div class="body"><h3>Beer &amp; Cider</h3><p>12 taps that change with the seasons.</p><a class="more" href="beer-cider.html">On tap now</a></div></div>
       <div class="card">{slot("HOME-CARD-WINE")}<div class="body"><h3>Wine</h3><p>Sweet and dry wines made from Lake Erie grapes.</p><a class="more" href="wine.html">Our wines</a></div></div>
       <div class="card">{slot("HOME-CARD-MUSIC")}<div class="body"><h3>Live music</h3><p>Local bands on stage. See who's playing next.</p><a class="more" href="events.html">The schedule</a></div></div>
@@ -834,7 +844,8 @@ visit = f"""
     <div>
       <h2>Hours</h2>
       {hours_table()}
-      <p style="margin-top:14px;color:var(--muted)">Lunch specials Mon–Fri, 11am–3pm. See the <a href="events.html">events page</a> for live music.</p>
+      <p style="margin-top:14px"><b>{FOOD_HOURS}</b></p>
+      <p style="color:var(--muted)">Lunch specials Mon–Fri, 11am–3pm. See the <a href="events.html">events page</a> for live music.</p>
       <h3 style="margin-top:22px">Holiday closures</h3>
       <p style="color:var(--muted)">{closures()}</p>
     </div>
@@ -866,6 +877,7 @@ visit = f"""
   <div class="wrap" style="max-width:780px">
     <h2 class="center">Questions</h2>
     <details><summary>Do you take reservations?</summary><p>We don't take normal reservations. If you are bringing a group of 10 or more, please call us first at {PHONE}. This helps us have enough staff, and we can suggest a time that does not overlap with other large groups.</p></details>
+    <details><summary>When is food served?</summary><p>{FOOD_HOURS} The lunch specials run Monday to Friday, 11am to 3pm, but you can order from the <a href="menu.html">full menu</a> any time we are open.</p></details>
     <details><summary>Do you have gluten free options?</summary><p>Yes. Our kitchen has gluten free crackers and bread on request. All of our wines and hard ciders are gluten free.</p></details>
     <details><summary>Are you dog friendly?</summary><p>We love dogs! Dogs must stay on a leash and stay outside, on one of our patios or in the open area behind the building.</p></details>
     <details><summary>Can I buy wine to take home?</summary><p>Yes. Buy bottles at the bar, or <a href="{SHOP}" target="_blank" rel="noopener">order online</a> and we ship to you. Free shipping on 12 bottles or more.</p></details>
@@ -877,33 +889,40 @@ visit = f"""
 
 # ---------------------------------------------------------------- FOOD MENU
 menu = f"""
-{hero2("MENU-HERO", '<h1>Food Menu</h1><p>Shareables, sandwiches, wraps and flatbreads.</p>', short=True)}
+{hero2("MENU-HERO", f'<h1>Food Menu</h1><p>{FOOD_HOURS}</p>', short=True)}
 
-<section class="section" id="specials">
+<section class="section">
   <div class="wrap">
+    {menu_switch("menu.html")}
     {price_note}
-    <div class="grid two" style="align-items:center;margin-bottom:40px">
-      <div>
-        <p class="eyebrow">Right now</p>
-        <h2>{SPECIALS_LABEL}</h2>
-        <p>Our seasonal menu changes a few times a year. Ask your server, or call <a href="{PHONE_LINK}">{PHONE}</a>.</p>
-        <div class="btn-row"><a class="btn" href="#specials-art">See the card</a></div>
-        <p class="cat-note" style="margin-top:10px">{ph("DoorDash button (link from the live Menu page); 'Order for pickup' button only if Toast online ordering is turned on")}</p>
-      </div>
-      <div id="specials-art" style="max-width:420px;justify-self:center;width:100%">{slot("MENU-SPECIALS-ART")}</div>
-    </div>
-
-    <div class="center"><p class="eyebrow">Monday – Friday, 11am – 3pm</p><h2>Lunch Specials</h2></div>
-    <div class="specials" style="margin:20px 0 48px">
+    <div class="center"><p class="eyebrow">Monday – Friday, 11am – 3pm</p><h2>Lunch Specials</h2>
+      <p class="cat-note">The full menu is available all day, too.</p></div>
+    <div class="specials" style="margin:20px 0 40px">
       {specials_html()}
     </div>
+    <div class="btn-row" style="justify-content:center;margin-bottom:40px"><a class="btn outline" href="#specials">See the {SPECIALS_LABEL}</a></div>
 
     <div class="menu-cols">
-      {menu_sections(MENU_ROWS, "section", slots=SECTION_SLOTS)}
-      {menu_sections(DRINK_ROWS, "group")}
+      {menu_sections(REGULAR_ROWS, "section", slots=SECTION_SLOTS)}
     </div>
+    <p class="cat-note">{ph("DoorDash button (link from the live Menu page); 'Order for pickup' button only if Toast online ordering is turned on")}</p>
+  </div>
+</section>
 
-    <p style="color:var(--muted);font-size:.92rem">*Gluten free crackers are available for $2 extra. All food is made in a kitchen that also handles gluten.</p>
+<section class="section alt" id="specials">
+  <div class="wrap">
+    <div class="center"><p class="eyebrow">Right now</p><h2>{SPECIALS_LABEL}</h2>
+      <p class="lead">Our seasonal menu changes a few times a year.</p></div>
+    <div class="menu-cols" style="margin-top:28px">
+      {menu_sections(SEASONAL_ROWS, "section") or f'<p>Ask your server, or call <a href="{PHONE_LINK}">{PHONE}</a>.</p>'}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Gluten free?</h2>
+    <p><b>Gluten free bread and crackers are available.</b> Just ask when you order. *Gluten free crackers are $2 extra. All food is made in a kitchen that also handles gluten.</p>
     <div class="btn-row" style="margin-top:20px"><a class="btn" href="visit.html">Plan Your Visit</a><a class="btn outline" href="beer-cider.html">See Our Beer &amp; Cider</a></div>
   </div>
 </section>
@@ -915,11 +934,13 @@ beercider = f"""
 
 <section class="section" id="on-tap">
   <div class="wrap">
+    {menu_switch("beer-cider.html")}
     <div class="center"><p class="eyebrow">Updated by our brew crew</p><h2>On tap now</h2>
       <p class="lead">Check in and rate our beers on <a href="{UNTAPPD}" target="_blank" rel="noopener">Untappd</a>.</p></div>
     <div class="menu-cols" style="margin-top:24px">
       <div class="menu-cat"><h2>Beer</h2>{tap_cards("beer")}</div>
       <div class="menu-cat"><h2>Cider</h2>{tap_cards("cider")}</div>
+      {menu_sections([r for r in DRINK_ROWS if r["group"].lower() in ("beer", "cider")], "group")}
     </div>
   </div>
 </section>
@@ -1451,7 +1472,6 @@ credits = f"""
       <li><b>Arundel's Facebook and Instagram</b> (@arundelcellarsbrewing): food, drinks, the barn, the patio and the vineyard, 2020 to 2025.</li>
       <li><b>Wine bottle photos</b>: Arundel product shots from 2022.</li>
       <li><b>2012 and 2014 barn photos</b>: from the current website (used only in "Our Story").</li>
-      <li><b>Winter Specials card</b>: Arundel menu art.</li>
       <li><b>Matt Kleck / LEWC photos</b> (photographer hired by Arundel, used with permission): the inside-the-barn photo (home page and private events) and the group photo on Our Story.</li>
       <li><b>Arundel's own archive</b>: the vineyard rows photo on the wine page.</li>
     </ul>

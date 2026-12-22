@@ -1,21 +1,33 @@
 status,section,item,description,price,price_check
-Approved,Shareables,Meat and Cheese Platter,"A mix of cheeses, meats and Mediterranean olives, with our dark ale whole grain mustard and crackers.",$22.00,PARTNER CHECK
-Approved,Shareables,Pulled Pork Nachos,"Tortilla chips with pulled pork, melted cheddar, black olives and sour cream.",$17.50,PARTNER CHECK
-Approved,Shareables,Veggies with Hummus,"Roasted red pepper hummus with crackers*, green pepper, cherry tomatoes, carrots and cucumber.",$15.00,PARTNER CHECK
-Approved,Shareables,Chicken Wing Dip,Spicy buffalo chicken dip with tortilla chips.,$12.00,PARTNER CHECK
-Approved,Shareables,Classic Chips and Salsa,Tortilla chips with fresh medium salsa.,$9.00,PARTNER CHECK
-Approved,Shareables,Bavarian Pretzels,Two warm salted soft pretzels with cheese dip.,$7.00,PARTNER CHECK
-Approved,Salad,Grilled Chicken Salad,"Spring mix, cucumber, cherry tomatoes, avocado, tortilla strips and grilled chicken. Your choice of dressing.",$17.00,PARTNER CHECK
-Approved,Sandwiches & Wraps,Turkey Pesto Panini,"Turkey on ciabatta with melted provolone, tomato and pesto.",$17.00,PARTNER CHECK
-Approved,Sandwiches & Wraps,Buffalo Chicken Panini,"Pressed ciabatta with grilled chicken, buffalo chicken dip and bacon.",$17.00,PARTNER CHECK
-Approved,Sandwiches & Wraps,Pulled Pork Sandwich,"BBQ pulled pork made with our Spiked Hard Cider, on a demi-baguette. Pickles on the side.",$17.00,PARTNER CHECK
-Approved,Sandwiches & Wraps,French Dip Sandwich,"Thin-sliced roast beef and provolone on a warm demi-baguette, with au jus.",$17.00,PARTNER CHECK
-Approved,Sandwiches & Wraps,Reuben,"Corned beef, melted swiss, sauerkraut and thousand island on toasted rye.",$17.00,PARTNER CHECK
-Approved,Sandwiches & Wraps,Turkey Cucumber Wrap,"Turkey, cucumber and lettuce in a sun-dried tomato wrap. Your choice of dressing.",$17.00,PARTNER CHECK
-Approved,Sandwiches & Wraps,Chicken Bacon Wrap,"Grilled chicken, cucumber, bacon, shredded cheese and lettuce in a sun-dried tomato wrap.",$17.00,PARTNER CHECK
-Approved,Sandwiches & Wraps,Chicken Quesadilla,"Grilled chicken, cheddar, onions, green peppers and black olives. With salsa, sour cream and corn chips.",$17.00,PARTNER CHECK
-Approved,Flatbreads,Pepperoni Pizza,"Marinara, pepperoni and mozzarella.",$12.00,PARTNER CHECK
-Approved,Flatbreads,BBQ Chicken,"BBQ sauce, chicken, bacon, mozzarella and a ranch drizzle.",$14.00,PARTNER CHECK
-Approved,Flatbreads,Mediterranean,"Pesto, olives, red onion, artichoke, chicken and feta.",$14.00,PARTNER CHECK
-Approved,Non-Alcoholic Drinks,"Bottled water, juice or canned soda",,$2.00,PARTNER CHECK
-Approved,Non-Alcoholic Drinks,Coffee,,$2.00,PARTNER CHECK
+Approved,Shareables,Meat and Cheese Platter,"A mix of cheeses, meats and Mediterranean olives, with our dark ale whole grain mustard and crackers.",$22.50,
+Approved,Shareables,Pulled Pork Nachos,"Tortilla chips with pulled pork, melted cheddar, black olives and sour cream.",$17.50,
+Approved,Shareables,Veggies with Hummus,"Roasted red pepper hummus with crackers*, green pepper, cherry tomatoes, carrots and cucumber.",$15.50,
+Approved,Shareables,Chicken Wing Dip,Spicy buffalo chicken dip with tortilla chips.,$12.50,
+Approved,Shareables,Classic Chips and Salsa,Tortilla chips with fresh medium salsa.,$9.00,
+Approved,Shareables,Bavarian Pretzels,Two warm salted soft pretzels with cheese dip.,$7.00,
+Approved,Salad,Grilled Chicken Salad,"Spring mix, cucumber, cherry tomatoes, avocado, tortilla strips and grilled chicken. Your choice of dressing.",$17.50,
+Approved,Sandwiches & Wraps,Turkey Pesto Panini,"Turkey on ciabatta with melted provolone, tomato and pesto.",$17.50,
+Approved,Sandwiches & Wraps,Buffalo Chicken Panini,"Pressed ciabatta with grilled chicken, buffalo chicken dip and bacon.",$17.50,
+Approved,Sandwiches & Wraps,Pulled Pork Sandwich,"BBQ pulled pork made with our Spiked Hard Cider, on a demi-baguette. Pickles on the side.",$17.50,
+Approved,Sandwiches & Wraps,French Dip Sandwich,"Thin-sliced roast beef and provolone on a warm demi-baguette, with au jus.",$17.50,
+Approved,Sandwiches & Wraps,Reuben,"Corned beef, melted swiss, sauerkraut and thousand island on toasted rye.",$17.50,
+Approved,Sandwiches & Wraps,Turkey Cucumber Wrap,"Turkey, cucumber and lettuce in a sun-dried tomato wrap. Your choice of dressing.",$17.50,
+Approved,Sandwiches & Wraps,Chicken Bacon Wrap,"Grilled chicken, cucumber, bacon, shredded cheese and lettuce in a sun-dried tomato wrap.",$17.50,
+Approved,Sandwiches & Wraps,Chicken Quesadilla,"Grilled chicken, cheddar, onions, green peppers and black olives. With salsa, sour cream and corn chips.",$17.50,
+Approved,Flatbreads,Pepperoni Pizza,"Marinara, pepperoni and mozzarella.",$12.50,
+Approved,Flatbreads,BBQ Chicken,"BBQ sauce, chicken, bacon, mozzarella and a ranch drizzle.",$14.50,
+Approved,Non-Alcoholic Drinks,"Bottled water, juice or canned soda",,$2.00,
+Approved,Non-Alcoholic Drinks,Coffee,,$2.00,
+Approved,Winter Specials - Plates,Steel City Reuben,"Tender corned beef piled high on grilled marble rye. Topped Pittsburgh-style with hot, crispy fries and creamy house coleslaw, all in one big stack. Yinz will love it!",18.50,
+Approved,Winter Specials - Plates,Triple Threat Italian,"Ham, salami and pepperoni with zesty pepperoncini and garlic-herb spread on ciabatta. Finished with melted provolone and pressed panini-style until golden and crisp.",17.50,
+Approved,Winter Specials - Plates,Seared BBQ Ribs,"Tender ribs seared for a rich, caramelized crust. Served with locally made Jonesy's BBQ sauce on the side and your choice of two sides: coleslaw, side salad, mac & cheese or fries.",25.75,
+Approved,Winter Specials - Plates,Hot Honey Brie Flatbread,"Creamy melted brie, tart cranberries and candied pecans on a crisp flatbread. Finished with a drizzle of hot honey.",15.50,
+Approved,Winter Specials - Plates,Roasted Sweet Potato Salad,"Fresh greens topped with roasted sweet potato, crisp sliced apple, dried cranberries, pecans and scallions. Served with maple vinaigrette or your choice of dressing. Add grilled chicken for $3.",15.50,
+Approved,Winter Specials - Starters & Sides,Crispy Cauliflower Bites,Cauliflower florets breaded and fried until golden and crunchy. Served with smoky chipotle sauce for dipping.,10.25,
+Approved,Winter Specials - Starters & Sides,Fully Loaded Fries,Golden fries smothered in warm nacho cheese and topped with crispy bacon.,12.25,
+Approved,Winter Specials - Starters & Sides,Basket of Fries,"A basket of hot, golden fries.",6.25,
+Approved,Winter Specials - Soups,Creamy Potato & Bacon,"Hearty potato and hickory-smoked bacon in a rich, velvety cream base, with diced carrots and a touch of mild garlic. Served with half a demi loaf.",8.25,
+Approved,Winter Specials - Soups,Vegetable Beef Barley,"Braised beef and pearl barley with carrots, green beans, potatoes, peas and corn in a savory beef broth, finished with a hint of burgundy wine, garlic and roasted onion. Served with half a demi loaf.",8.25,
+Approved,Winter Specials - Dessert,White Chocolate Raspberry Cheesecake,"Creamy cheesecake swirled with raspberry and studded with white chocolate on a chocolate crumb crust, topped with whipped cream. From The Cheesecake Factory.",10.25,
+Approved,Winter Specials - Winter Cocktails,Cranberry Mule,"Vodka, cranberry juice and lime juice, sweetened with simple syrup and topped with crisp ginger beer. Tart, bright and made for cold nights.",11,
+Approved,Winter Specials - Winter Cocktails,Candy Cane Martini,"Vanilla vodka and chocolate liqueur blended with half-and-half and white chocolate peppermint creamer. Cool peppermint meets rich chocolate, as cozy as a snowy evening.",11,
