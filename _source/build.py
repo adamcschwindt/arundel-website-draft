@@ -867,7 +867,7 @@ visit = f"""
         <li>No reservations needed. Groups of 10 or more, please call ahead.</li>
         <li>Gluten free crackers and bread on request. All our wines and hard ciders are gluten free.</li>
         <li>Leashed dogs welcome on our patios and outdoor areas.</li>
-        <li>You must be 21+ to drink. Kids welcome with an adult? {ph("confirm kids policy")}</li>
+        <li>You must be 21+ to drink.</li>
       </ul>
     </div>
   </div>
@@ -880,6 +880,7 @@ visit = f"""
     <details><summary>When is food served?</summary><p>{FOOD_HOURS} The lunch specials run Monday to Friday, 11am to 3pm, but you can order from the <a href="menu.html">full menu</a> any time we are open.</p></details>
     <details><summary>Do you have gluten free options?</summary><p>Yes. Our kitchen has gluten free crackers and bread on request. All of our wines and hard ciders are gluten free.</p></details>
     <details><summary>Are you dog friendly?</summary><p>We love dogs! Dogs must stay on a leash and stay outside, on one of our patios or in the open area behind the building.</p></details>
+    <details><summary>Can I bring my kids?</summary><p>Yes. Kids are welcome with an adult. You must be 21+ to drink.</p></details>
     <details><summary>Can I buy wine to take home?</summary><p>Yes. Buy bottles at the bar, or <a href="{SHOP}" target="_blank" rel="noopener">order online</a> and we ship to you. Free shipping on 12 bottles or more.</p></details>
     <details><summary>Do you sell gift cards?</summary><p>Yes. <a href="{GIFT}" target="_blank" rel="noopener">Buy gift cards online</a> or at the bar.</p></details>
     <details><summary>Can I host a party here?</summary><p>Yes. See <a href="private-events.html">Private Events &amp; Groups</a>.</p></details>
